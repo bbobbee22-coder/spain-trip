@@ -1070,52 +1070,7 @@ function renderSvgMap() {
       document.querySelectorAll(".city-chip").forEach(ch => ch.classList.toggle("active", ch.dataset.city === c));
       const first = Object.entries(PLACES).find(([, pl]) => pl.city === c);
       if (first) selectPlace(first[0]);
-      else 
-let galleryPhotos = [];
-let galleryIdx = 0;
-
-function renderGallery() {
-  if (!galleryPhotos.length) return;
-  document.getElementById("galleryMainImg").src = galleryPhotos[galleryIdx];
-  const thumbs = document.getElementById("galleryThumbs");
-  thumbs.innerHTML = "";
-  galleryPhotos.forEach((src, idx) => {
-    const b = document.createElement("button");
-    b.className = "gallery-thumb" + (idx === galleryIdx ? " active" : "");
-    b.innerHTML = `<img src="${src}" alt="미리보기 ${idx + 1}">`;
-    b.addEventListener("click", () => { galleryIdx = idx; renderGallery(); });
-    thumbs.appendChild(b);
-  });
-}
-
-function openGallery(title, photos) {
-  galleryPhotos = photos || [];
-  galleryIdx = 0;
-  document.getElementById("galleryTitle").textContent = title;
-  renderGallery();
-  document.getElementById("galleryModal").classList.add("open");
-}
-
-document.getElementById("galleryClose").addEventListener("click", () => {
-  document.getElementById("galleryModal").classList.remove("open");
-});
-document.getElementById("galleryPrev").addEventListener("click", () => {
-  if (!galleryPhotos.length) return;
-  galleryIdx = (galleryIdx - 1 + galleryPhotos.length) % galleryPhotos.length;
-  renderGallery();
-});
-document.getElementById("galleryNext").addEventListener("click", () => {
-  if (!galleryPhotos.length) return;
-  galleryIdx = (galleryIdx + 1) % galleryPhotos.length;
-  renderGallery();
-});
-document.getElementById("galleryModal").addEventListener("click", (e) => {
-  if (e.target.id === "galleryModal") {
-    document.getElementById("galleryModal").classList.remove("open");
-  }
-});
-
-renderPlacePills();
+      else renderPlacePills();
     });
   });
 }
@@ -1127,52 +1082,7 @@ function selectPlace(key) {
   document.getElementById("mapPlaceName").textContent = p.name;
   document.getElementById("mapPlaceAddr").textContent = p.addr;
   document.getElementById("mapExternalLink").href = p.url;
-  
-let galleryPhotos = [];
-let galleryIdx = 0;
-
-function renderGallery() {
-  if (!galleryPhotos.length) return;
-  document.getElementById("galleryMainImg").src = galleryPhotos[galleryIdx];
-  const thumbs = document.getElementById("galleryThumbs");
-  thumbs.innerHTML = "";
-  galleryPhotos.forEach((src, idx) => {
-    const b = document.createElement("button");
-    b.className = "gallery-thumb" + (idx === galleryIdx ? " active" : "");
-    b.innerHTML = `<img src="${src}" alt="미리보기 ${idx + 1}">`;
-    b.addEventListener("click", () => { galleryIdx = idx; renderGallery(); });
-    thumbs.appendChild(b);
-  });
-}
-
-function openGallery(title, photos) {
-  galleryPhotos = photos || [];
-  galleryIdx = 0;
-  document.getElementById("galleryTitle").textContent = title;
-  renderGallery();
-  document.getElementById("galleryModal").classList.add("open");
-}
-
-document.getElementById("galleryClose").addEventListener("click", () => {
-  document.getElementById("galleryModal").classList.remove("open");
-});
-document.getElementById("galleryPrev").addEventListener("click", () => {
-  if (!galleryPhotos.length) return;
-  galleryIdx = (galleryIdx - 1 + galleryPhotos.length) % galleryPhotos.length;
-  renderGallery();
-});
-document.getElementById("galleryNext").addEventListener("click", () => {
-  if (!galleryPhotos.length) return;
-  galleryIdx = (galleryIdx + 1) % galleryPhotos.length;
-  renderGallery();
-});
-document.getElementById("galleryModal").addEventListener("click", (e) => {
-  if (e.target.id === "galleryModal") {
-    document.getElementById("galleryModal").classList.remove("open");
-  }
-});
-
-renderPlacePills();
+  renderPlacePills();
   renderSvgMap();
 }
 
@@ -1541,52 +1451,7 @@ document.getElementById("cityTabs").addEventListener("click", (e) => {
   if (!btn) return;
   activeCity = btn.dataset.city;
   document.querySelectorAll(".city-chip").forEach(c => c.classList.toggle("active", c === btn));
-  
-let galleryPhotos = [];
-let galleryIdx = 0;
-
-function renderGallery() {
-  if (!galleryPhotos.length) return;
-  document.getElementById("galleryMainImg").src = galleryPhotos[galleryIdx];
-  const thumbs = document.getElementById("galleryThumbs");
-  thumbs.innerHTML = "";
-  galleryPhotos.forEach((src, idx) => {
-    const b = document.createElement("button");
-    b.className = "gallery-thumb" + (idx === galleryIdx ? " active" : "");
-    b.innerHTML = `<img src="${src}" alt="미리보기 ${idx + 1}">`;
-    b.addEventListener("click", () => { galleryIdx = idx; renderGallery(); });
-    thumbs.appendChild(b);
-  });
-}
-
-function openGallery(title, photos) {
-  galleryPhotos = photos || [];
-  galleryIdx = 0;
-  document.getElementById("galleryTitle").textContent = title;
-  renderGallery();
-  document.getElementById("galleryModal").classList.add("open");
-}
-
-document.getElementById("galleryClose").addEventListener("click", () => {
-  document.getElementById("galleryModal").classList.remove("open");
-});
-document.getElementById("galleryPrev").addEventListener("click", () => {
-  if (!galleryPhotos.length) return;
-  galleryIdx = (galleryIdx - 1 + galleryPhotos.length) % galleryPhotos.length;
-  renderGallery();
-});
-document.getElementById("galleryNext").addEventListener("click", () => {
-  if (!galleryPhotos.length) return;
-  galleryIdx = (galleryIdx + 1) % galleryPhotos.length;
-  renderGallery();
-});
-document.getElementById("galleryModal").addEventListener("click", (e) => {
-  if (e.target.id === "galleryModal") {
-    document.getElementById("galleryModal").classList.remove("open");
-  }
-});
-
-renderPlacePills();
+  renderPlacePills();
   const first = Object.entries(PLACES).find(([, p]) => activeCity === "all" || p.city === activeCity);
   if (first && (activeCity !== "all" && PLACES[activePlaceKey].city !== activeCity)) {
     selectPlace(first[0]);
