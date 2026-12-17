@@ -393,6 +393,168 @@
     font-size: 13px;
   }
   .rec-banner strong { color: var(--wine); }
+
+  /* Editorial Polish & Photo Preview */
+  body {
+    background: radial-gradient(circle at 12% 0%, rgba(200, 75, 49, 0.05), transparent 36%),
+                radial-gradient(circle at 88% 12%, rgba(30, 77, 107, 0.05), transparent 38%),
+                var(--bg);
+  }
+  .hero {
+    border-radius: 24px;
+    padding: 20px 20px 18px;
+    box-shadow: 0 14px 34px rgba(158, 48, 36, 0.18);
+  }
+  .mode-bar {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    position: sticky;
+    top: 8px;
+    z-index: 30;
+    box-shadow: 0 6px 20px rgba(35, 31, 30, 0.06);
+  }
+  .item {
+    border-radius: 18px;
+    padding: 14px 15px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .rec-media-row {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    margin-top: 8px;
+  }
+  .rec-thumb-btn {
+    position: relative;
+    width: 92px;
+    height: 92px;
+    border: 0;
+    padding: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--bg-soft);
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(35, 31, 30, 0.10);
+  }
+  .rec-thumb-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .rec-thumb-badge {
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    background: rgba(20, 16, 14, 0.72);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+  }
+  .rec-text-col { min-width: 0; }
+  .rec-text-col .item-title { margin-top: 0; }
+
+  /* Lightbox Gallery Modal */
+  .gallery-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(14, 12, 11, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: calc(16px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom));
+  }
+  .gallery-modal.open { display: flex; }
+  .gallery-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #fff;
+  }
+  .gallery-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.35;
+  }
+  .gallery-close {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+  }
+  .gallery-stage {
+    position: relative;
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 14px 0;
+    min-height: 0;
+  }
+  .gallery-stage img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 16px;
+    object-fit: contain;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+  }
+  .gallery-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .gallery-nav.prev { left: 6px; }
+  .gallery-nav.next { right: 6px; }
+  .gallery-thumbs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+  }
+  .gallery-thumb {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    opacity: 0.55;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .gallery-thumb.active {
+    border-color: #F0AE4A;
+    opacity: 1;
+  }
+  .gallery-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
 </style>
 </head>
 <body>
@@ -451,7 +613,7 @@
         <div class="map-info">
           <p class="map-place-name" id="mapPlaceName">유로스타스 카사 드 라 리리카</p>
           <p class="map-place-addr" id="mapPlaceAddr">C. de la Aduana, 19, Centro, 28013 Madrid</p>
-          <a class="map-link-full" id="mapExternalLink" href="https://maps.google.com/?cid=8494376688828485818&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank">구글맵 앱에서 열기 ↗</a>
+          <a class="map-link-full" id="mapExternalLink" href="https://www.google.com/maps/search/?api=1&query=40.418482,-3.701259" target="_blank">구글맵 앱에서 열기 ↗</a>
         </div>
       </div>
     </aside>
@@ -487,189 +649,233 @@
   </div>
 </div>
 
+
+<div class="gallery-modal" id="galleryModal" aria-hidden="true">
+  <div class="gallery-top">
+    <p class="gallery-title" id="galleryTitle"></p>
+    <button class="gallery-close" id="galleryClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="gallery-stage">
+    <button class="gallery-nav prev" id="galleryPrev" aria-label="이전 사진">‹</button>
+    <img id="galleryMainImg" src="" alt="장소 사진">
+    <button class="gallery-nav next" id="galleryNext" aria-label="다음 사진">›</button>
+  </div>
+  <div class="gallery-thumbs" id="galleryThumbs"></div>
+</div>
+
 <script>
 const PLACES = {
   eurostars: {
     city: "madrid", short: "유로스타스 리리카",
     name: "유로스타스 카사 드 라 리리카 (Eurostars Casa de la Lírica)",
     addr: "C. de la Aduana, 19, Centro, 28013 Madrid",
-    url: "https://maps.google.com/?cid=8494376688828485818&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=40.418482,-3.701259"
   },
   madrid_bus: {
     city: "madrid", short: "남부 버스터미널",
     name: "마드리드 남부 버스터미널 (Estación Sur)",
     addr: "C. de Méndez Álvaro, 83, Arganzuela, 28045 Madrid",
-    url: "https://maps.google.com/?cid=296950870734215321&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=40.395184,-3.678036"
   },
   atocha: {
     city: "madrid", short: "아토차역",
     name: "마드리드 아토차역 (Puerta de Atocha)",
     addr: "Pl. del Emperador Carlos V, Arganzuela, 28045 Madrid",
-    url: "https://maps.google.com/?cid=4127542197499528027&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=40.406491,-3.690909"
   },
   posada: {
     city: "madrid", short: "Posada del León",
     name: "Posada del León de Oro Boutique Hotel",
     addr: "C. de la Cava Baja, 12, Centro, 28005 Madrid",
-    url: "https://maps.google.com/?cid=16120056129374585047&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=40.413193,-3.708539"
   },
   mad_airport: {
     city: "madrid", short: "마드리드 공항",
     name: "아돌포 수아레스 마드리드 바라하스 국제공항",
     addr: "Av de la Hispanidad, s/n, 28042 Madrid",
-    url: "https://maps.google.com/?cid=7959872553613643503&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=40.489515,-3.564276"
   },
   royal_palace: {
     city: "madrid", short: "마드리드 왕궁",
     name: "마드리드 왕궁 (Palacio Real)",
     addr: "Centro, 28071 Madrid · 매일 10:00~18:00 (일 ~15:00)",
-    url: "https://maps.google.com/?cid=3350656655825979473&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=40.417955,-3.714311999999999&query_place_id=ChIJwamkfX4oQg0RUUjO1nnsfy4"
+  ,
+    photos: ["https://lh3.googleusercontent.com/grass-cs/AL4_8WjK0jV-DwqrrDrFgwupaEYrGIl7o9GgsWLHjKJEjdz_hfQv2tV0SuheYVdSbZxm8TJOMWZ089xCi9jyoQF9uu0SwS5lh1sVc_dqTnH5hMPT5WsjfOn3dkCmepl0ZzPak9xzO0q-yG6cLn-H=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh772VujfGQwPP-OE0N9E_OmjJtvHHSTxVPYxLpR0lMDD3YyYW7zs4M7L_56NhxtnHpfuVa0OqxZRKVCUSKt4ZZFdO_yzUO6Wz29OdjPbK31f6pHa_YMDCM5jeOVXgY2ikTuc_I0y134NU=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8WiYm2gphWw31DbS0Gd2TYxDAZ9_pb0CiEzJB-Ib6Jy4m7DmGWgjk34Pn7iKur6zebnFc_7N8ltEKGtxdulFSPcmB6LYMDHMB7PhXC0DmvgiJg01CowGZ-EN8rEDsuKbNdYRDJ_j=s4800-w800"]
   },
   prado: {
     city: "madrid", short: "프라도 미술관",
     name: "프라도 미술관 (Museo del Prado)",
     addr: "Retiro, 28014 Madrid · 무료 토 18~20 / 일 17~19시",
-    url: "https://maps.google.com/?cid=1194844223299225690&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=40.413781799999995,-3.6921270999999996&query_place_id=ChIJ7aLYZp0oQg0RWoitk33wlBA"
+  ,
+    photos: ["https://lh3.googleusercontent.com/grass-cs/AL4_8WifIG3807hsQyUlgV1ENc2Aru4276VPhKih0bQIBftQjQ-0xhyHPb7XsLQBRfAU3LjWJX96hfkRysF71Gp65f1g4A1Lep5ipz80MyhJgTYlfSCIB8_BzAgrVvDdb2bg4gSiKKzw=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8Why0ltrwrvlowgvRi-gSlDU8BU4hY2aPWn4EEGBJZTTvoxox48xH54-p3SS8W2t6G3yVNfRi5RebFWk_iBoBARzo892atRb7N8_AKtqUJlt7damp6xOcbqSwbJTtbcfgVpMP02q=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh7G7RBNpY4hC5iMwZsgWlUryb1Z_90Xr3iZRl1E6jcKvzJBffCL-SOJs2Yk-bv5Mz5zysQM4hQDjNNIrYSoC3_YNhwmh4WmAd09BVwK2jQByUiaFo3mPoQtxepebOGSeTJ2QOB=s4800-w800"]
   },
   retiro: {
     city: "madrid", short: "레티로 공원",
     name: "레티로 공원 (Parque de El Retiro)",
     addr: "Retiro, 28009 Madrid · 유리궁전 & 보트 산책",
-    url: "https://maps.google.com/?cid=11415542133959205806&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=40.415258,-3.6834656999999997&query_place_id=ChIJe4IR9Z8oQg0RrqMktRYnbJ4"
+  ,
+    photos: ["https://lh3.googleusercontent.com/grass-cs/AL4_8Wg_pFClTkCcm3FQ7Fpz_dbAQ0zyStZNBPRE9kOJQAZu1XIKTO_qU67KQ1vsJwrQ_HEUxAJvqfw22F4HBFS_RUK3K4-bQmIofk2u8X9aMzcWkKeRCutJOIzR6a1OQYC-y6mKq7E=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8WhQ9ZpQS4AgQjO3KCQNlLVyVL8dTqkcFhmVDFZXUV8e_mtRvMhMGK6Q9odPiFYpIXSpMjFvI45UTYIPNkowmCM5UicicvTgcTBgjs4iSLjhRnjcGQYI5_IL77yEiWl0TtwijUJ4=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8WhOa051vLQ02nM1YLaRxtqHLjvsGd5CMRCaEcmTGVy0hQw3ahNkwT8uP6KywPStQgZwhaXX3cNB8IU5klgyUUjPEQ2RqRC3VEu4Kx-8hOaxX_u9Hy43cMG7VcNF6sutEDuAZ4M6=s4800-w800"]
   },
   san_miguel: {
     city: "madrid", short: "산 미겔 시장",
     name: "산 미겔 시장 (Mercado de San Miguel)",
     addr: "Pl. de San Miguel, s/n, Centro, 28005 Madrid",
-    url: "https://maps.google.com/?cid=1598750187957883112&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=40.4153794,-3.7089697&query_place_id=ChIJLW4ZIXkoQg0R6JDRTdPmLxY"
+  ,
+    photos: ["https://lh3.googleusercontent.com/grass-cs/AL4_8WhLLFiioNHquUm9B_V1w-hcBpfBOCWhC9JWFGqfLXknnQ5nzU9W187f3Xo2nDgb46mNfuY6i5S8t-H2kB44aG00HdO1LJCXXT2Pl3N5ZreZ4mKPA4bxN8DcNEq2c8CboijvwEtG=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8Wjm41KrZQYMS65pzN5TakVyZrRuxsh5RqIBBVbd61JproOqO-y0koTaEJ9WrYan_iF8X349SH9B-VnDWMD2TU77OlO_lcaL2tymcH5vGiZZ8CaCnrEyinNca5Qq9OL2NG_rXdPaI663hLUl=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8WgN3GalZIKm0CVQomodHpPGqLYUz5ZiyypEymalR_ZFMSKjB5PDKChPpCT0Sn2Xwxi7WnewjICIWV_OBPm4eHkGBxeVg6zh7rimSHIzFbvISPGf_qA9i2TXaAnoQcIiHIY1govU7Oj8rGo=s4800-w800"]
   },
   bar_rocio: {
     city: "madrid", short: "Bar El Rocío",
     name: "Bar El Rocío (매운 홍합 & 샹그리아)",
     addr: "Pje. de Mathéu, 2, Centro, 28012 Madrid",
-    url: "https://maps.google.com/?cid=7779582359603964788&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=40.416056499999996,-3.7019095&query_place_id=ChIJn0oFjoAoQg0RdOsWJfCg9ms"
+  ,
+    photos: ["https://lh3.googleusercontent.com/grass-cs/AL4_8WgSQUPCaQ1TZEM_LofskCquDykU9zpMiojU_g1INcJFx4KPZHl0QuBW-af8ORZNH1vXdaj5h13zs0gXE7xyi3isu9C-zQd3XiAN-jLH2f_EFYod31CLQ2wxKm0hSZ_Ga-vA_eWk=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8Wjecz2-NldKNCRVi8I1sVsi8EjfqmMmwyBMVeXtcKLpWLQ1I2LpdfCItIwOvwFGAU96eJn-Xr8SU6YeS0OLRDyzR7k-V0_l1tUZ0P5yjHGuv0wKnKeYl6pEg0XhsMVX2gwcpmeLvFQDz76N=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8WjPFvEH-H0gNaoTjSRoeAGvseCMdcByv-HgsR8G-TixRS0xgDXGqwEGpOKpIy58LIJ6gRRtvTr5OT9aBOh6bu09RbZ-VHxqXDezet4P2GsyXDR2Ui7mQ35Or4YMP4w0yd-MwnKufcdlXwM=s4800-w800"]
   },
   champinon: {
     city: "madrid", short: "메손 델 참피뇬",
     name: "메손 델 참피뇬 (양송이 타파스 & 샹그리아)",
     addr: "Cava de San Miguel, 17, Centro, 28005 Madrid",
-    url: "https://maps.google.com/?cid=13797556486748284960&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=40.4150035,-3.7081634&query_place_id=ChIJs-Rs1HgoQg0RIKgEqYXEer8"
+  ,
+    photos: ["https://lh3.googleusercontent.com/grass-cs/AL4_8Wh1cfj0-0AN4k1gVFbBXEyA47duVSnoONeedLll_WUCxuwBWFBEFC_BiBZc0QXJIGi5pi2m7HZqy_FqlG5Nfa0zkjf1CtiuH2l9wkJKVAXSHibBHSXWRNWaoaXul_MDpNmdHAnM8qHATges=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8Wg66D_t9JxCRtzmEkPJXw5yj73wGdfYw_hP78UgCRS_voM5uihNgNoDO78sdTaS1ES5kx25_HOBdFdFB2MXoE8VtcMN9OXDwrnSKgLW7HEMur6zmlmdhpI-qY2PVKuM6RQHEkqpwS-3_DCm=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8WjWLIWMMvPMEtiJ1qb0y-FyX_XPDUlU9ZY5rfJoe8ztOxdE8K__2rsLguOJyiAUfTPOc1USrhnXQ2N-hFeNFfJUohgZEdTsjAhKYWZUNiKSLZ9x03pmmV_qTL-w2ND9rsWqyGHTWpNKYm18=s4800-w800"]
   },
   malaspina: {
     city: "madrid", short: "Malaspina",
     name: "Malaspina (가성비 로컬 타파스 바)",
     addr: "C. de Cádiz, 9, Centro, 28012 Madrid",
-    url: "https://maps.google.com/?cid=17034770513427799135&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=40.4158435,-3.7026826&query_place_id=ChIJReV7gYAoQg0RX5wpI4epZ-w"
+  ,
+    photos: ["https://lh3.googleusercontent.com/grass-cs/AL4_8Wgyeu7UBG1unZIA7DsTAceTek6inuF5fdW8qjbZptZ_a6Ot7sZnqP9M0x0WaiKp95fIXAyUiBmzYCOgYSS9CV-844ZArvC-Et1nUopKXzF5gOPQeZEOiJj7pFkDtOySjokRs1U=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8WgkvSi_-hNAhFQWufZ95qY5QqhUSMVFw4YwWn1itQ1vLw7-9OV7Lnk9tdqix5mpux_FjPfBDQnkfx5Ef53qptHMX-bLxQ1OE6IHTdeldsc-DRyeXN1GT-y93YzJUVTNwx3iZrw=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8Wj9E97g20ukKP9f8vsdBGBMJehExsW1fwWmR_QfN20lPI9-Bw19NrKe5PnlvlPIzD-rb7H-_-aAnyekhgV4fUJhadYLmPIuRtkmXNjzgErlvH3bJEkIt_ivTZbCtdBdTGIYq3FNTBDsxzxY=s4800-w800"]
   },
   la_concha: {
     city: "madrid", short: "Taberna La Concha",
     name: "Taberna LA CONCHA (라 라티나 베르무트·타파스)",
     addr: "C. de la Cava Baja, 7, Centro, 28005 Madrid",
-    url: "https://maps.google.com/?cid=5207724359404973078&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=40.4131907,-3.7083581&query_place_id=ChIJvdlhrngoQg0RFmx7kraNRUg"
+  ,
+    photos: ["https://lh3.googleusercontent.com/grass-cs/AL4_8WinslHJtMhDz5au5775tRaT48d_Rt-alQdQXpFvIW96VFE9qoIuGvt6iwcJGjYWgHG4O9R-ODcnOiVUarx2iENwNG394DQhqTe0dtUDQ8ngGYpp1v6W-j48W1GFUMTx8WKl9qJ4=s4800-w526", "https://lh3.googleusercontent.com/grass-cs/AL4_8WgphvbXjVE4GgJOwYXvHXh1Hd1jNA2yrxQbdyvpj4Il1z-DCN27PDNAouWyCzgiCxBZ0R4YYVpJqRhq6MRhHHMVy4t495bICYAs6Fx4bzF8wdjGjnyHp8ugAVbkqbPqwP44lKK7YwCb7hd3=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8WjDq-FAxF3rTsdIoX61JxAKd5MQAS76OuXmsLLLImbewMP--dcGcNO_sXtVL7dEbG_LYsY1kJvUO1F7EUhEYejdKkvIm3sxFKhvPM5HPv0PtRac8zOje8wj42ge_d9B1Vi0Ejw2GYqz4NE0=s4800-w800"]
   },
   san_gines: {
     city: "madrid", short: "산 히네스 츄러스",
     name: "산 히네스 (Chocolatería San Ginés)",
     addr: "Pasadizo de San Ginés, 5, Centro, 28013 Madrid",
-    url: "https://maps.google.com/?cid=7536165071040463829&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=40.4167385,-3.7069356&query_place_id=ChIJHeRevn4oQg0R1cMSLDTWlWg"
+  ,
+    photos: ["https://lh3.googleusercontent.com/grass-cs/AL4_8WgprRquO2XMlq2zc7CGPZfSKlQZS2PARlkIWkErjWfUXchJlEhOvjgNtRC0Sg4q-dvmqGHlSxGyQ6sQtODMyaxdFAEuqystejo5VZK46Aeq3wKpCnBHbSyR489zW6cMIhriI5s2=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8WjaZRwXSQZwcolUCcP8aKG3LYTmckWEOjPMogue_ckBJztGILQSaDM8XFgCklFc8CVGszyDvPGFBhoDFjwDS4qlbKAJJCE9vVstYLYw5CtkqKAL3_CWKsMY0sKLWSwA5a7BGTyL3t5CMc88=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8WhdbRWmBvLMsyUvb7l4aZ_jPlIEktezURqstSy-M4kXtuG3gZMExElelqTiWXT5zIF4wNjrRZK0A4JCkezflN74HO3gqBCIUuoz47SH3_lOYquU-1WEXCkZ55FZakyW4SmIP8NFlQ=s4800-w800"]
   },
 
   granada_bus: {
     city: "granada", short: "그라나다 터미널",
     name: "그라나다 버스터미널 (Estación de Autobuses)",
     addr: "Av. de Juan Pablo II, s/n, Norte, 18014 Granada",
-    url: "https://maps.google.com/?cid=11589081895402810863&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=37.19937,-3.61398"
   },
   granada_hotel: {
     city: "granada", short: "호텔 그라나다 센터",
     name: "호텔 그라나다 센터 (Hotel Granada Center)",
     addr: "Av. de Fuente Nueva, 7, Centro, 18002 Granada",
-    url: "https://maps.google.com/?cid=12896079628863420448&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=37.179229,-3.608066"
   },
   nicolas: {
     city: "granada", short: "성 니콜라스 전망대",
     name: "성 니콜라스 전망대 (Mirador de San Nicolás)",
     addr: "Plaza Mirador de San Nicolás, 2, Albaicín, 18010 Granada",
-    url: "https://maps.google.com/?cid=6466725129058215064&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=37.181106,-3.592664"
   },
   trastienda: {
     city: "granada", short: "La Trastienda",
     name: "La Trastienda (하몽 & 타파스)",
     addr: "Pl. de Cuchilleros, 11, Centro, 18009 Granada",
-    url: "https://maps.google.com/?cid=13058840353648448901&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=37.176289,-3.596141"
   },
   alhambra: {
     city: "granada", short: "알함브라 궁전",
     name: "알함브라 궁전 (Alhambra)",
     addr: "C. Real de la Alhambra, s/n, Centro, 18009 Granada",
-    url: "https://maps.google.com/?cid=9263290833302561407&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=37.176078,-3.588141"
   },
   hammam: {
     city: "granada", short: "하맘 그라나다",
     name: "Hammam Al Ándalus Granada",
     addr: "C. Sta. Ana, 16, Centro, 18009 Granada · ☎ 958 91 31 25",
-    url: "https://maps.google.com/?cid=711097800620482387&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=37.177644,-3.593944"
   },
 
   sevilla_bus: {
     city: "sevilla", short: "플라사데아르마스",
     name: "세비야 플라사데아르마스 버스터미널",
     addr: "Puente del Cristo de la Expiración, 2, 41001 Sevilla",
-    url: "https://maps.google.com/?cid=132650038504147513&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=37.390997,-6.00342"
   },
   petit_palace: {
     city: "sevilla", short: "프티 팰리스",
     name: "프티 팰리스 마르케스 산타 아나",
     addr: "C. Jimios, 9, 11, Casco Antiguo, 41001 Sevilla",
-    url: "https://maps.google.com/?cid=16745812670083046141&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=37.387146,-5.995097"
   },
   santa_justa: {
     city: "sevilla", short: "산타후스타역",
     name: "세비야 산타후스타역 (Sevilla-Santa Justa)",
     addr: "C. Joaquin Morales y Torres, 41003 Sevilla",
-    url: "https://maps.google.com/?cid=2263815869433516212&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=37.392385,-5.974938"
   },
   sev_cathedral: {
     city: "sevilla", short: "세비야 대성당",
     name: "세비야 대성당 & 히랄다 탑",
     addr: "Av. de la Constitución, s/n, 41004 Sevilla · 11:00~18:00",
-    url: "https://maps.google.com/?cid=16473499337161076197&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=37.3858247,-5.9931068&query_place_id=ChIJgUe1VRdsEg0R5W0e512gneQ"
+  ,
+    photos: ["https://lh3.googleusercontent.com/grass-cs/AL4_8Wgj2sn9Scz_BDosRm-mfndEBK4LnaZ8utonXFHjcmNUeqlTW2bMyRtWGQ6oraaw5GvKJRaoMB6FJB22cCIw9F9K3vAAoEFNKyYbYHEvdrTQsumE-T_JEkGXhuzyfOxKoTJtfWu6=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8Wjh6JEIjkwiGfbbWa3264Kpy2Rddt3I6_LAJ1ubdtByxqix1WxnQD995nwcphvmcqogcQXYDofScHeG13uhmYBXbYle8wHU9UVqkHmahsItIbES434RW0hafKRqcrY6rTAuTRxDcA=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8Wg6M1wV_MN_cu8nYPqk4Mms2HzezKzb1DPCIgABI9Nn49mekFddjcodPlhfj2V_VLEw2nA9ipkiWgWZQemeI-CTpelFsQ4cyZ6G3p4Dds3f10VauPSv4uuvfvHteBq2RhB6E8SH=s4800-w800"]
   },
   alcazar_sev: {
     city: "sevilla", short: "세비야 알카사르",
     name: "세비야 알카사르 (Real Alcázar)",
     addr: "Casco Antiguo, 41004 Sevilla · 09:30~19:00",
-    url: "https://maps.google.com/?cid=13450412327761477255&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=37.3830519,-5.9902257&query_place_id=ChIJS6JBjBlsEg0Rh_7Brr92qbo"
+  ,
+    photos: ["https://lh3.googleusercontent.com/grass-cs/AL4_8Wg2OXy46s9I3YHDWtbPvV6yJdJnCee7AloybRzhi5lYOtVk_F8wLhdL4Xw2cU8biVEvIH873lcAPGKkGdXdYJTqFSgrcNkwr9XwL4WGmzILymGVWg6MK30Is3GGb4eNnwFPyIOgQw=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8WioxSlqnmPD3jqDwDbS4h-8jS2FF1ekItiPZfozy-zDkUgthaM45kVZQSnDw5OHLl8Ovi1H3hvl6qx4-PTeOuC5gTcWG8sz1qcgKjhLYG59uL7WEWlAqbX9ChNrjQE9mdAJLKrMNhdsNa0=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8WjZOP4nxUu2ty9LdvUpdT2CBvgYqx4m0ITIJGZv9dv8tbCB7FpCgeKxFyNxNxmPfKRq-xUQyUMduA6RkLkwIrq9W9rKLIlPSXXbiIN1tYFnJBXyeNnpV4ZqdRfvcz5UFGgW9J0m=s4800-w800"]
   },
   plaza_espana: {
     city: "sevilla", short: "스페인 광장",
     name: "세비야 스페인 광장 (Plaza de España)",
     addr: "Av. Isabel la Católica, 41004 Sevilla · 무료 개방",
-    url: "https://maps.google.com/?cid=9882856811052390969&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=37.3771957,-5.986892999999999&query_place_id=ChIJD7G2bqduEg0ROdrTdOj1Jok"
+  ,
+    photos: ["https://lh3.googleusercontent.com/grass-cs/AL4_8WiXs-tFvICyjvGMZRQaGh6n5bxK37HvXmCVGFGYRX4c_M_WRA6M5H9bWhJ9kq19DyHeiGLcdpRatBOMh_0WE0mXarx8Pwf6HH6VR-JFb6oGoNDdqAHlZxA1Y8Gx0OAluZqS8e2W=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8WhmQzuEE9pSYrkq88FPFs-lF0FdjtLvXjRGdCfs1bQZa5mUPF8C8oSnbDdAWFfwunR_P38R1zPL_C7qVFNrvl2e-GzgvyoYITiJRxJB9HTq4LI_OCwtSKLtN4LIdSLaNawXRIQmlg=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8Whr7MeOvTEzG0Wqemi9SaHQRYjhcBma6g1fVilohRr-dt1P5J-ERNRNK4a3HAeiIQqsRFP0aW_tN34HI8KOpgI21vj6bwcPlS53idu7WrPPACrAhp9JJzrsii1Dq3CrTDRUA9KRhQ=s4800-w800"]
   },
   setas: {
     city: "sevilla", short: "메트로폴 파라솔",
     name: "메트로폴 파라솔 (라스 세타스 데 세비야)",
     addr: "Pl. de la Encarnación, s/n, 41003 Sevilla · ~23:45",
-    url: "https://maps.google.com/?cid=13665238956315169476&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=37.39298,-5.992161"
   },
   rinconcillo: {
     city: "sevilla", short: "엘 린콘시요",
     name: "El Rinconcillo (1670년 세비야 최고령 타파스 바)",
     addr: "C. Gerona, 40, Casco Antiguo, 41003 Sevilla",
-    url: "https://maps.google.com/?cid=3504562103471860256&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=37.3933873,-5.988364&query_place_id=ChIJObo_YwNsEg0RIGq8Rqq0ojA"
+  ,
+    photos: ["https://lh3.googleusercontent.com/grass-cs/AL4_8Wh9zrSz7k3TuAo_eDzYOh9kX9gezsF-dwa5UJsOaxq5zlsloZjgZdaqr4f-jLoyleD7Mw2GEOGcHcrbhVdy8NzSYuD2qOTyBGRsgTqEYqIhhtCF_mgxSg7WH0ekljfc8R7zCstmBEokrbEO=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8WiE1d6xf_L3oDCHoBgnubJboyDuOjY2gW8CZ4nV5pvx8I33LHyOOLoLZmDL7wBiOqxj9k11pm2a7AcjMlTEP5s5v5Fkb-FSHyifmQqpFxiJ9-EjB53wV4hDJWys6kzw51ftiFUNezKNidpP=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8WgsN0oOy1wM0auEGLVZ8uf9-TigliSqRvu1r-EBSCTRoDlf4uisL0zKi3dyUb_EwO7n1fwALXFy1NkNWumKbzpVv39eJyAzFadKCP-sy1ECFQ8xzjx723J7BhrGU5lZS6sgDv_g=s4800-w800"]
   },
   el_pasaje: {
     city: "sevilla", short: "엘 파사제 타파스",
     name: "El Pasaje Tapas (이베리코 타다끼 & 샹그리아)",
     addr: "Pje. de Vila, 8, Casco Antiguo, 41004 Sevilla",
-    url: "https://maps.google.com/?cid=16017706556941537455&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=37.3859504,-5.9902961&query_place_id=ChIJLdzyBhxsEg0RrxDygj9TSt4"
+  ,
+    photos: ["https://lh3.googleusercontent.com/grass-cs/AL4_8WhusGoIpL3M-Rs7ZxFJZM3GuW-r7d0Kc-dpB412cXABZue8XWiAhCcVa2TJRoteljUPnTkcGjvA4Niv0i4ovQBqOLa2abbS9230L5Vd8EdQndkB7arLKKb1mouax6gipx_HqVe3=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8Wj2freaymL66MDbA_1T-2_c96RAmCPpJSPDv-04SE2V_kYDV_ZUYsd44O_zdEbuoRnuH4XniofHCyWu6h9_zq3xNYi-pTkVmDsgowbQ5iA_V03tk7A5WJEdsKUHKHMxoYI8l-cqJKH6N5W4=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh7H44dPOi6Tz-u416vXMypyuFjDT1-71sw0jpMndKtDkniNvu-4jZwn_AUusjvJ5eQeiWfYlYJKdJ9C3ird1T1yx7gMTIYmUp5lOJ0t7BkijFGyHhH0fc-YaQ-OhcU1GKLWbHsLAy2enHy=s4800-w800"]
   },
   bodega_sc: {
     city: "sevilla", short: "보데가 산타크루즈",
     name: "Bodega Santa Cruz Las Columnas (꿀가지 & 타파스)",
     addr: "C. Rodrigo Caro, 1, Casco Antiguo, 41004 Sevilla",
-    url: "https://maps.google.com/?cid=5255774528850342695&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+    url: "https://www.google.com/maps/search/?api=1&query=37.386019999999995,-5.990761399999999&query_place_id=ChIJr6w91htsEg0RJ7OrcxZD8Eg"
+  ,
+    photos: ["https://lh3.googleusercontent.com/grass-cs/AL4_8WgEbm4q-07CAubhsXophq6XQ6ASOdZA_XtE7o2XMWnoGDRvWW2tgCF0Cuo9kTbkZfzEWeJHjfESDh2NP8Z5F4PC1cvct2iKAgMJOTHxah2rc7tZplQcE8lctevf-NnEC0pnfss=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8WiKKBLnGOfE1JSNKyIi6GlUygFHqIeeKpV0eW6v1dsT-DxkZ-kl2Bp2KdQVpADmMOmltdpgz1YIbqrlvbcsBjGTU_gE7Ufd7mQxIRcqGANViStAO-KzBSbXQzQQ6YdfgWEuaVntoHpkm3Nq=s4800-w800", "https://lh3.googleusercontent.com/grass-cs/AL4_8WhuyNWPU2kaNr748ZkGKK-9xCclnfxT1r5nrF06vpqzRW9NqSc6UUWF7tch2b7vFToCHURquohhMa5l0Z7BsGkjiHsAa6SI28FQxM9r9xZPa4c6OYKhI1cAPeh_ZSc1YQ1XsHmVAw=s4800-w800"]
   }
 };
 
@@ -864,7 +1070,52 @@ function renderSvgMap() {
       document.querySelectorAll(".city-chip").forEach(ch => ch.classList.toggle("active", ch.dataset.city === c));
       const first = Object.entries(PLACES).find(([, pl]) => pl.city === c);
       if (first) selectPlace(first[0]);
-      else renderPlacePills();
+      else 
+let galleryPhotos = [];
+let galleryIdx = 0;
+
+function renderGallery() {
+  if (!galleryPhotos.length) return;
+  document.getElementById("galleryMainImg").src = galleryPhotos[galleryIdx];
+  const thumbs = document.getElementById("galleryThumbs");
+  thumbs.innerHTML = "";
+  galleryPhotos.forEach((src, idx) => {
+    const b = document.createElement("button");
+    b.className = "gallery-thumb" + (idx === galleryIdx ? " active" : "");
+    b.innerHTML = `<img src="${src}" alt="미리보기 ${idx + 1}">`;
+    b.addEventListener("click", () => { galleryIdx = idx; renderGallery(); });
+    thumbs.appendChild(b);
+  });
+}
+
+function openGallery(title, photos) {
+  galleryPhotos = photos || [];
+  galleryIdx = 0;
+  document.getElementById("galleryTitle").textContent = title;
+  renderGallery();
+  document.getElementById("galleryModal").classList.add("open");
+}
+
+document.getElementById("galleryClose").addEventListener("click", () => {
+  document.getElementById("galleryModal").classList.remove("open");
+});
+document.getElementById("galleryPrev").addEventListener("click", () => {
+  if (!galleryPhotos.length) return;
+  galleryIdx = (galleryIdx - 1 + galleryPhotos.length) % galleryPhotos.length;
+  renderGallery();
+});
+document.getElementById("galleryNext").addEventListener("click", () => {
+  if (!galleryPhotos.length) return;
+  galleryIdx = (galleryIdx + 1) % galleryPhotos.length;
+  renderGallery();
+});
+document.getElementById("galleryModal").addEventListener("click", (e) => {
+  if (e.target.id === "galleryModal") {
+    document.getElementById("galleryModal").classList.remove("open");
+  }
+});
+
+renderPlacePills();
     });
   });
 }
@@ -876,7 +1127,52 @@ function selectPlace(key) {
   document.getElementById("mapPlaceName").textContent = p.name;
   document.getElementById("mapPlaceAddr").textContent = p.addr;
   document.getElementById("mapExternalLink").href = p.url;
-  renderPlacePills();
+  
+let galleryPhotos = [];
+let galleryIdx = 0;
+
+function renderGallery() {
+  if (!galleryPhotos.length) return;
+  document.getElementById("galleryMainImg").src = galleryPhotos[galleryIdx];
+  const thumbs = document.getElementById("galleryThumbs");
+  thumbs.innerHTML = "";
+  galleryPhotos.forEach((src, idx) => {
+    const b = document.createElement("button");
+    b.className = "gallery-thumb" + (idx === galleryIdx ? " active" : "");
+    b.innerHTML = `<img src="${src}" alt="미리보기 ${idx + 1}">`;
+    b.addEventListener("click", () => { galleryIdx = idx; renderGallery(); });
+    thumbs.appendChild(b);
+  });
+}
+
+function openGallery(title, photos) {
+  galleryPhotos = photos || [];
+  galleryIdx = 0;
+  document.getElementById("galleryTitle").textContent = title;
+  renderGallery();
+  document.getElementById("galleryModal").classList.add("open");
+}
+
+document.getElementById("galleryClose").addEventListener("click", () => {
+  document.getElementById("galleryModal").classList.remove("open");
+});
+document.getElementById("galleryPrev").addEventListener("click", () => {
+  if (!galleryPhotos.length) return;
+  galleryIdx = (galleryIdx - 1 + galleryPhotos.length) % galleryPhotos.length;
+  renderGallery();
+});
+document.getElementById("galleryNext").addEventListener("click", () => {
+  if (!galleryPhotos.length) return;
+  galleryIdx = (galleryIdx + 1) % galleryPhotos.length;
+  renderGallery();
+});
+document.getElementById("galleryModal").addEventListener("click", (e) => {
+  if (e.target.id === "galleryModal") {
+    document.getElementById("galleryModal").classList.remove("open");
+  }
+});
+
+renderPlacePills();
   renderSvgMap();
 }
 
@@ -1103,15 +1399,44 @@ function renderRecs() {
       }
       card.appendChild(top);
 
-      const titleEl = document.createElement("h3");
-      titleEl.className = "item-title";
-      titleEl.textContent = it.title;
-      card.appendChild(titleEl);
+      const placeObj = it.place && PLACES[it.place];
+      const photos = placeObj && placeObj.photos ? placeObj.photos : [];
+      if (photos.length) {
+        const mediaRow = document.createElement("div");
+        mediaRow.className = "rec-media-row";
 
-      const subEl = document.createElement("p");
-      subEl.className = "item-sub";
-      subEl.textContent = it.sub;
-      card.appendChild(subEl);
+        const thumbBtn = document.createElement("button");
+        thumbBtn.className = "rec-thumb-btn";
+        thumbBtn.setAttribute("aria-label", it.title + " 사진 보기");
+        thumbBtn.innerHTML = `<img src="${photos[0]}" loading="lazy" alt="${it.title}"><span class="rec-thumb-badge">📷 ${photos.length}</span>`;
+        thumbBtn.addEventListener("click", () => openGallery(it.title, photos));
+        mediaRow.appendChild(thumbBtn);
+
+        const textCol = document.createElement("div");
+        textCol.className = "rec-text-col";
+        const titleEl = document.createElement("h3");
+        titleEl.className = "item-title";
+        titleEl.textContent = it.title;
+        textCol.appendChild(titleEl);
+
+        const subEl = document.createElement("p");
+        subEl.className = "item-sub";
+        subEl.textContent = it.sub;
+        textCol.appendChild(subEl);
+
+        mediaRow.appendChild(textCol);
+        card.appendChild(mediaRow);
+      } else {
+        const titleEl = document.createElement("h3");
+        titleEl.className = "item-title";
+        titleEl.textContent = it.title;
+        card.appendChild(titleEl);
+
+        const subEl = document.createElement("p");
+        subEl.className = "item-sub";
+        subEl.textContent = it.sub;
+        card.appendChild(subEl);
+      }
 
       if (it.note) {
         const noteEl = document.createElement("div");
@@ -1216,7 +1541,52 @@ document.getElementById("cityTabs").addEventListener("click", (e) => {
   if (!btn) return;
   activeCity = btn.dataset.city;
   document.querySelectorAll(".city-chip").forEach(c => c.classList.toggle("active", c === btn));
-  renderPlacePills();
+  
+let galleryPhotos = [];
+let galleryIdx = 0;
+
+function renderGallery() {
+  if (!galleryPhotos.length) return;
+  document.getElementById("galleryMainImg").src = galleryPhotos[galleryIdx];
+  const thumbs = document.getElementById("galleryThumbs");
+  thumbs.innerHTML = "";
+  galleryPhotos.forEach((src, idx) => {
+    const b = document.createElement("button");
+    b.className = "gallery-thumb" + (idx === galleryIdx ? " active" : "");
+    b.innerHTML = `<img src="${src}" alt="미리보기 ${idx + 1}">`;
+    b.addEventListener("click", () => { galleryIdx = idx; renderGallery(); });
+    thumbs.appendChild(b);
+  });
+}
+
+function openGallery(title, photos) {
+  galleryPhotos = photos || [];
+  galleryIdx = 0;
+  document.getElementById("galleryTitle").textContent = title;
+  renderGallery();
+  document.getElementById("galleryModal").classList.add("open");
+}
+
+document.getElementById("galleryClose").addEventListener("click", () => {
+  document.getElementById("galleryModal").classList.remove("open");
+});
+document.getElementById("galleryPrev").addEventListener("click", () => {
+  if (!galleryPhotos.length) return;
+  galleryIdx = (galleryIdx - 1 + galleryPhotos.length) % galleryPhotos.length;
+  renderGallery();
+});
+document.getElementById("galleryNext").addEventListener("click", () => {
+  if (!galleryPhotos.length) return;
+  galleryIdx = (galleryIdx + 1) % galleryPhotos.length;
+  renderGallery();
+});
+document.getElementById("galleryModal").addEventListener("click", (e) => {
+  if (e.target.id === "galleryModal") {
+    document.getElementById("galleryModal").classList.remove("open");
+  }
+});
+
+renderPlacePills();
   const first = Object.entries(PLACES).find(([, p]) => activeCity === "all" || p.city === activeCity);
   if (first && (activeCity !== "all" && PLACES[activePlaceKey].city !== activeCity)) {
     selectPlace(first[0]);
@@ -1231,6 +1601,51 @@ document.getElementById("dayStrip").addEventListener("click", (e) => {
   document.querySelectorAll(".day-section").forEach(sec => {
     sec.classList.toggle("hidden", activeDay !== "all" && sec.dataset.dayId !== activeDay);
   });
+});
+
+
+let galleryPhotos = [];
+let galleryIdx = 0;
+
+function renderGallery() {
+  if (!galleryPhotos.length) return;
+  document.getElementById("galleryMainImg").src = galleryPhotos[galleryIdx];
+  const thumbs = document.getElementById("galleryThumbs");
+  thumbs.innerHTML = "";
+  galleryPhotos.forEach((src, idx) => {
+    const b = document.createElement("button");
+    b.className = "gallery-thumb" + (idx === galleryIdx ? " active" : "");
+    b.innerHTML = `<img src="${src}" alt="미리보기 ${idx + 1}">`;
+    b.addEventListener("click", () => { galleryIdx = idx; renderGallery(); });
+    thumbs.appendChild(b);
+  });
+}
+
+function openGallery(title, photos) {
+  galleryPhotos = photos || [];
+  galleryIdx = 0;
+  document.getElementById("galleryTitle").textContent = title;
+  renderGallery();
+  document.getElementById("galleryModal").classList.add("open");
+}
+
+document.getElementById("galleryClose").addEventListener("click", () => {
+  document.getElementById("galleryModal").classList.remove("open");
+});
+document.getElementById("galleryPrev").addEventListener("click", () => {
+  if (!galleryPhotos.length) return;
+  galleryIdx = (galleryIdx - 1 + galleryPhotos.length) % galleryPhotos.length;
+  renderGallery();
+});
+document.getElementById("galleryNext").addEventListener("click", () => {
+  if (!galleryPhotos.length) return;
+  galleryIdx = (galleryIdx + 1) % galleryPhotos.length;
+  renderGallery();
+});
+document.getElementById("galleryModal").addEventListener("click", (e) => {
+  if (e.target.id === "galleryModal") {
+    document.getElementById("galleryModal").classList.remove("open");
+  }
 });
 
 renderPlacePills();
