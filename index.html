@@ -967,9 +967,9 @@ const DAYS = [
     badge: "출국 · 도착",
     bday: false,
     items: [
-      { id: "i1", time: "12.31 17:50", title: "부산 출발 → 18:55 상하이 도착", sub: "비행 2시간 5분 · 경유 대기 5시간 55분", tags: [{text:"항공", cls:""}] },
-      { id: "i2", time: "1.1 00:50", title: "상하이 출발 → 08:00 마드리드 도착", sub: "비행 14시간 10분", place: "mad_airport", tags: [{text:"항공", cls:""}], link: { label: "우버 타는 곳 ↗", url: "https://m.blog.naver.com/sslego80/224298293475" } },
-      { id: "i3", time: "1.1 09:00", title: "유로스타스 카사 드 라 리리카 짐 맡기기", sub: "공항에서 우버 약 17분 이동 · Eurostars Casa de la Lírica", place: "eurostars", tags: [{text:"준영 트립비토즈", cls:"book"}], note: "💡 1월 1일 신정은 왕궁·프라도 등 명소가 휴관이라, 짐 맡기고 솔 광장~마요르 광장 가볍게 산책 + 타파스로 시작하기 좋아요." }
+      { id: "i1", time: "12.31 17:50", title: "부산 출발 → 18:55 상하이 도착", sub: "비행 2시간 5분 · 상하이 경유 대기 5시간 55분", tags: [{text:"✈️ 비행 2시간 5분", cls:""}] },
+      { id: "i2", time: "1.1 00:50", title: "상하이 출발 → 08:00 마드리드 도착", sub: "비행 14시간 10분 · 입국심사 후 우버 탑승장으로 이동", place: "mad_airport", tags: [{text:"✈️ 비행 14시간 10분", cls:""}], link: { label: "우버 타는 곳 ↗", url: "https://m.blog.naver.com/sslego80/224298293475" } },
+      { id: "i3", time: "1.1 09:00", title: "유로스타스 카사 드 라 리리카 짐 맡기기", sub: "마드리드 공항 → 우버 약 17~25분 이동 · Eurostars Casa de la Lírica", place: "eurostars", tags: [{text:"🚕 공항→우버 17~25분", cls:"walk"}, {text:"준영 트립비토즈", cls:"book"}], note: "💡 1월 1일 신정은 왕궁·프라도 등 명소가 휴관이라, 짐 맡기고 솔 광장~마요르 광장 가볍게 도보 산책(5~10분권) + 타파스로 시작하기 좋아요." }
     ]
   },
   {
@@ -979,12 +979,12 @@ const DAYS = [
     badge: "버스 이동",
     bday: false,
     items: [
-      { id: "i4", time: "09:30", title: "유로스타스 카사 드 라 리리카 체크아웃", sub: "마드리드 남부 버스터미널로 이동", place: "eurostars" },
+      { id: "i4", time: "09:30", title: "유로스타스 카사 드 라 리리카 체크아웃", sub: "호텔 → 남부 버스터미널 우버 약 30분(7.8km) 이동", place: "eurostars", tags: [{text:"🚕 터미널→우버 30분", cls:"walk"}] },
       { id: "i5", time: "10:00", title: "마드리드 남부 버스터미널 도착", sub: "출발 시각 30분 전 도착 필수!", place: "madrid_bus", tags: [{text:"30분 전 도착", cls:"warn"}], link: { label: "버스 타는 법 ↗", url: "https://m.blog.naver.com/beatitudo91/224404188732" } },
-      { id: "i6", time: "10:30", title: "마드리드 → 그라나다 버스 이동", sub: "15:00 그라나다 버스터미널 도착", place: "granada_bus", tags: [{text:"준영 오미오", cls:"book"}] },
-      { id: "i7", time: "16:00", title: "호텔 그라나다 센터 체크인", sub: "터미널에서 우버 10분 이동", place: "granada_hotel", tags: [{text:"보경 아고다", cls:"book"}] },
-      { id: "i8", time: "17:00", title: "성 니콜라스 전망대에서 일몰 보기", sub: "알바이신 지구 알함브라 뷰 포인트", place: "nicolas" },
-      { id: "i9", time: "19:30", title: "La Trastienda에서 하몽에 타파스", sub: "저녁 오픈 19:30 (일요일 휴무)", place: "trastienda" }
+      { id: "i6", time: "10:30", title: "마드리드 → 그라나다 버스 이동", sub: "버스 4시간 30분 소요 · 15:00 그라나다 버스터미널 도착", place: "granada_bus", tags: [{text:"🚌 버스 4시간 30분", cls:"walk"}, {text:"준영 오미오", cls:"book"}] },
+      { id: "i7", time: "16:00", title: "호텔 그라나다 센터 체크인", sub: "그라나다 터미널 → 우버 약 10분 이동", place: "granada_hotel", tags: [{text:"🚕 터미널→우버 10분", cls:"walk"}, {text:"보경 아고다", cls:"book"}] },
+      { id: "i8", time: "17:00", title: "성 니콜라스 전망대에서 일몰 보기", sub: "호텔 → 우버 12분 추천 (도보 시 오르막 31분 · 1.9km)", place: "nicolas", tags: [{text:"🚕 우버 12분 · 🚶31분", cls:"walk"}] },
+      { id: "i9", time: "19:30", title: "La Trastienda에서 하몽에 타파스", sub: "전망대 → 내리막 도보 12분(0.8km) · 저녁 오픈 19:30 (일요일 휴무)", place: "trastienda", tags: [{text:"🚶 전망대→도보 12분", cls:"walk"}] }
     ]
   },
   {
@@ -994,9 +994,9 @@ const DAYS = [
     badge: "알함브라 · 하맘",
     bday: false,
     items: [
-      { id: "i10", time: "11:00", title: "알함브라 궁전 구경", sub: "14:00 근처 산책로 → 15:00 근처 공원 산책", place: "alhambra", note: "💡 알함브라 티켓 버리지 마세요! 저녁 하맘 5%(3~4유로) 할인용" },
-      { id: "i11", time: "19:40", title: "하맘 그라나다 도착 (20분 전 도착)", sub: "Santa Ana Street, 16 · ☎ 958 91 31 25", place: "hammam", tags: [{text:"수영복 지참", cls:"warn"}] },
-      { id: "i12", time: "20:00", title: "하맘 그라나다 사우나 & 마사지 (MIMMA 30)", sub: "남녀 혼탕 · 예약 완료", place: "hammam", tags: [{text:"예약완료", cls:"done"}], note: "✔️ 수영복 챙기기 · 알함브라 티켓 지참 시 5% 할인" }
+      { id: "i10", time: "11:00", title: "알함브라 궁전 구경", sub: "호텔 → 우버 약 21분 이동 · 관람 후 14:00 산책로 → 15:00 공원 산책", place: "alhambra", tags: [{text:"🚕 호텔→우버 21분", cls:"walk"}], note: "💡 알함브라 티켓 버리지 마세요! 저녁 하맘 5%(3~4유로) 할인용" },
+      { id: "i11", time: "19:40", title: "하맘 그라나다 도착 (20분 전 도착)", sub: "알함브라 → 내리막 도보 16분(1.1km) · Santa Ana Street, 16 · ☎ 958 91 31 25", place: "hammam", tags: [{text:"🚶 알함브라→도보 16분", cls:"walk"}, {text:"수영복 지참", cls:"warn"}] },
+      { id: "i12", time: "20:00", title: "하맘 그라나다 사우나 & 마사지 (MIMMA 30)", sub: "남녀 혼탕 · 예약 완료 (호텔 복귀 시 우버 약 10분)", place: "hammam", tags: [{text:"예약완료", cls:"done"}], note: "✔️ 수영복 챙기기 · 알함브라 티켓 지참 시 5% 할인" }
     ]
   },
   {
@@ -1006,9 +1006,9 @@ const DAYS = [
     badge: "🎂 보경님 생일!",
     bday: true,
     items: [
-      { id: "i13", time: "10:00", title: "호텔 그라나다 센터 체크아웃", sub: "10:30 우버 10분 이동 → 그라나다 버스터미널 도착", place: "granada_bus" },
-      { id: "i14", time: "11:00", title: "그라나다 → 세비야 버스 이동", sub: "14:00 세비야 플라사데아르마스 버스터미널 도착", place: "sevilla_bus", tags: [{text:"준영 오미오", cls:"book"}] },
-      { id: "i15", time: "15:00", title: "프티 팰리스 마르케스 산타 아나 체크인", sub: "Petit Palace Marqués Santa Ana", place: "petit_palace", tags: [{text:"준영 호텔스닷컴", cls:"book"}], note: "🎂 생일 축하해요! 저녁엔 호텔 도보 5분 거리 '엘 파사제'에서 이베리코 타다끼 + 과일 샹그리아로 생일 만찬 어때요?" }
+      { id: "i13", time: "10:00", title: "호텔 그라나다 센터 체크아웃", sub: "10:30 우버 약 10분 이동 → 그라나다 버스터미널 도착", place: "granada_bus", tags: [{text:"🚕 터미널→우버 10분", cls:"walk"}] },
+      { id: "i14", time: "11:00", title: "그라나다 → 세비야 버스 이동", sub: "버스 3시간 소요 · 14:00 세비야 플라사데아르마스 버스터미널 도착", place: "sevilla_bus", tags: [{text:"🚌 버스 3시간", cls:"walk"}, {text:"준영 오미오", cls:"book"}] },
+      { id: "i15", time: "15:00", title: "프티 팰리스 마르케스 산타 아나 체크인", sub: "터미널 → 평지 도보 13분(0.9km) (참고: 일방통행 우회로 우버는 약 31분)", place: "petit_palace", tags: [{text:"🚶 터미널→도보 13분", cls:"walk"}, {text:"준영 호텔스닷컴", cls:"book"}], note: "🎂 생일 축하해요! 저녁엔 호텔 도보 5분 거리 '엘 파사제'에서 이베리코 타다끼 + 과일 샹그리아로 생일 만찬 어때요?" }
     ]
   },
   {
@@ -1018,9 +1018,9 @@ const DAYS = [
     badge: "기차 이동",
     bday: false,
     items: [
-      { id: "i16", time: "08:30", title: "프티 팰리스 마르케스 산타 아나 체크아웃", sub: "09:00 우버 15분 이동 → 세비야 산타후스타역 도착", place: "santa_justa" },
-      { id: "i17", time: "09:34", title: "세비야 → 마드리드 기차 이동", sub: "12:12 마드리드 아토차역 도착 (원문 '그라나다' 오타 정리)", place: "atocha", tags: [{text:"준영 오미오", cls:"book"}] },
-      { id: "i18", time: "13:00", title: "Posada del León de Oro 짐 맡기기", sub: "부티크 호텔 · 라 라티나 타파스 골목 바로 위!", place: "posada", tags: [{text:"준영 부킹닷컴", cls:"book"}], note: "🍷 호텔 바로 옆 Cava Baja 거리가 타파스 명소예요! 도보 1분 Taberna La Concha에서 마지막 밤 한 잔 딱 좋아요." }
+      { id: "i16", time: "08:30", title: "프티 팰리스 마르케스 산타 아나 체크아웃", sub: "09:00 우버 약 15분 이동 → 세비야 산타후스타역 도착", place: "santa_justa", tags: [{text:"🚕 역→우버 15분", cls:"walk"}] },
+      { id: "i17", time: "09:34", title: "세비야 → 마드리드 기차 이동", sub: "고속열차 2시간 38분 · 12:12 마드리드 아토차역 도착", place: "atocha", tags: [{text:"🚄 기차 2시간 38분", cls:"walk"}, {text:"준영 오미오", cls:"book"}] },
+      { id: "i18", time: "13:00", title: "Posada del León de Oro 짐 맡기기", sub: "아토차역 → 우버 약 15분(2.9km) 이동 · 라 라티나 타파스 골목 바로 위!", place: "posada", tags: [{text:"🚕 역→우버 15분", cls:"walk"}, {text:"준영 부킹닷컴", cls:"book"}], note: "🍷 호텔 바로 옆 Cava Baja 거리가 타파스 명소예요! 도보 1분 Taberna La Concha에서 마지막 밤 한 잔 딱 좋아요." }
     ]
   },
   {
@@ -1030,9 +1030,9 @@ const DAYS = [
     badge: "귀국",
     bday: false,
     items: [
-      { id: "i19", time: "1.9 07:30", title: "Posada del León de Oro 체크아웃 → 공항 이동", sub: "10:30 마드리드 출발", place: "mad_airport" },
-      { id: "i20", time: "1.10 06:20", title: "상하이 도착 (12시간 50분 비행)", sub: "경유 대기 2시간 30분", tags: [{text:"항공", cls:""}] },
-      { id: "i21", time: "1.10 08:50", title: "상하이 출발 → 11:35 부산 도착", sub: "비행 1시간 45분 · 집으로!", tags: [{text:"귀국", cls:"done"}] }
+      { id: "i19", time: "1.9 07:30", title: "Posada del León de Oro 체크아웃 → 공항 이동", sub: "숙소 → 마드리드 공항 우버 약 43분(36.1km) · 10:30 마드리드 출발", place: "mad_airport", tags: [{text:"🚕 공항→우버 43분", cls:"walk"}] },
+      { id: "i20", time: "1.10 06:20", title: "상하이 도착 (12시간 50분 비행)", sub: "경유 대기 2시간 30분", tags: [{text:"✈️ 비행 12시간 50분", cls:""}] },
+      { id: "i21", time: "1.10 08:50", title: "상하이 출발 → 11:35 부산 도착", sub: "비행 1시간 45분 · 집으로!", tags: [{text:"✈️ 비행 1시간 45분", cls:""}, {text:"귀국", cls:"done"}] }
     ]
   }
 ];
