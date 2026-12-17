@@ -639,6 +639,38 @@
     background: linear-gradient(135deg, rgba(139, 38, 53, 0.09), rgba(201, 130, 30, 0.08));
   }
 
+
+  .act-btn.story-btn {
+    border-color: rgba(201, 130, 30, 0.34);
+    color: var(--gold);
+    background: var(--gold-soft);
+  }
+  .act-btn.story-btn.open {
+    background: var(--gold);
+    color: #fff;
+    border-color: var(--gold);
+  }
+  .story-drawer {
+    display: none;
+    margin-top: 10px;
+    padding: 12px 13px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(201, 130, 30, 0.09), rgba(200, 75, 49, 0.06));
+    border: 1px solid rgba(201, 130, 30, 0.25);
+    font-size: 12.8px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .story-drawer.open { display: block; }
+  .story-teaser {
+    font-family: "Hahmlet", "Pretendard", serif;
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--terracotta);
+    margin: 0 0 5px;
+  }
+  .story-body { margin: 0; }
+
 </style>
 </head>
 <body>
@@ -748,6 +780,57 @@
 </div>
 
 <script>
+const STORIES = {
+  i8: {
+    teaser: "클린턴이 극찬한 '세상에서 가장 아름다운 일몰'",
+    body: "1997년 미국 빌 클린턴 대통령이 알바이신 언덕에서 노을 지는 알함브라를 보고 '세상에서 가장 아름다운 일몰'이라 극찬하면서 전 세계 여행자들의 성지가 됐어요. 1492년 이슬람 왕국이 끝까지 버티다 무너진 마지막 거점이기도 해서, 맞은편 붉은 성채를 바라보는 시선이 유독 애틋한 곳이에요."
+  },
+  i10: {
+    teaser: "'알함브라의 추억'과 무어인의 마지막 한숨",
+    body: "기타리스트 타레가가 궁전 분수 물소리에 영감을 받아 유명한 트레몰로 주법의 〈알함브라의 추억〉을 작곡했어요. 1492년 마지막 술탄 보아브딜이 성을 넘기고 떠나며 언덕에서 뒤돌아 울자, 어머니가 '남자처럼 지키지 못했으면 여자처럼 울지도 마라'고 꾸짖었다는 '무어인의 마지막 한숨' 전설이 유명해요."
+  },
+  i12: {
+    teaser: "500년 만에 유적 터에 복원된 아랍 목욕탕",
+    body: "이슬람 시절 그라나다엔 도시 곳곳에 하맘(목욕탕)이 있었지만, 15세기 기독교 재정복 후 종교·위생 오해로 모두 폐쇄됐어요. 지금의 하맘 그라나다는 500년 만에 옛 아랍 목욕탕 유적 바로 위에 원형을 살려 복원한 곳이에요. 냉·온·열탕을 오가며 자스민 차를 마시는 게 전통 코스예요."
+  },
+  r_palace: {
+    teaser: "크리스마스이브 화재 뒤 돌로만 지은 유럽 최대 왕궁",
+    body: "원래 이 자리엔 이슬람 요새 알카사르가 있었는데 1734년 크리스마스이브 대화재로 4일 밤낮 타버렸어요. 불에 다시는 안 타게 목재를 거의 쓰지 않고 화강암·대리석만으로 지은 게 지금의 왕궁이에요. 방이 무려 3,418개로 베르사유 궁전보다 규모가 커요."
+  },
+  r_sanmiguel: {
+    teaser: "철제 시장과 마요르 광장 기마상의 소문",
+    body: "1916년 지어진 산 미겔 시장은 마드리드에서 유일하게 원형 그대로 남은 철제·유리 구조 시장이에요. 바로 옆 마요르 광장 한가운데 펠리페 3세 청동 기마상은 예전에 말의 입이 벌어져 있어 참새들이 들어갔다가 못 나와 죽는 바람에 악취가 났다는 웃픈 일화(결국 입을 막았대요!)가 전해져요."
+  },
+  r_churros: {
+    teaser: "1894년부터 새벽까지 불을 켠 극장 앞 아지트",
+    body: "1894년 문 연 130년 역사의 츄러스집이에요. 원래 근처 테아트로 레알 등 극장에서 밤늦게 공연이 끝난 배우들과 관객들이 배고픔을 달래러 들르던 곳이라 지금까지도 밤늦게·새벽까지 문을 열어요. 스페인식 핫초코는 마시는 게 아니라 꾸덕하게 찍어 먹는 게 정석이에요."
+  },
+  r_retiro: {
+    teaser: "왕의 '은둔 정원'에서 시민의 쉼터로",
+    body: "'레티로(Retiro)'는 스페인어로 '은둔·휴식'이라는 뜻이에요. 원래 왕실 전용 정원이었다가 1868년 혁명 이후 일반 시민에게 전면 개방됐어요. 공원 속 유리궁전(Palacio de Cristal)은 1887년 필리핀 열대 식물 전시를 위해 온실처럼 지었는데, 햇빛이 들 때마다 호수 위로 빛이 쏟아져요."
+  },
+  r_prado: {
+    teaser: "《시녀들》 거울 속 화가 벨라스케스의 비밀",
+    body: "프라도 미술관의 하이라이트는 벨라스케스의 《시녀들》이에요. 그림 속 공주와 시녀들만 보이는 게 아니라, 캔버스 뒤에서 그림을 그리는 화가 본인(벨라스케스)과 그림 뒤쪽 작은 거울에 비친 국왕 부부까지 한 장면에 담아 '누가 보고 누가 그려지는가'를 뒤집어 놓은 천재적인 구도로 유명해요."
+  },
+  r_sev_cat: {
+    teaser: "공중에 뜬 콜럼버스의 관 & 말 타고 오르던 탑",
+    body: "1401년 성당을 지을 때 '후대 사람들이 우리를 미쳤다고 생각할 만큼 거대하게 짓자'고 결의해 세계 최대 고딕 성당이 됐어요. 안에는 콜럼버스의 관이 스페인 4개 왕국 왕들의 어깨 위에 들려 공중에 떠 있는데, 스페인 땅에 묻히기 싫다는 유언 때문이라는 이야기가 전해져요. 히랄다 탑엔 계단 대신 경사로가 있는데, 옛날 무에진(기도 알리는 이)이 말을 타고 꼭대기까지 올라가기 위해서였어요."
+  },
+  r_alcazar: {
+    teaser: "기독교 왕이 이슬람 장인을 불러 지은 왕좌의 게임 성",
+    body: "14세기 기독교 국왕 페드로 1세가 적국이었던 그라나다의 이슬람 나스르 왕조 장인들을 직접 초빙해 지은 궁전이에요. 덕분에 기독교 성곽 안에 아라베스크 문양과 아술레호 타일이 어우러진 독특한 '무데하르 양식'이 탄생했어요. 드라마 〈왕좌의 게임〉의 '도른(Dorne)' 왕국 촬영지로도 쓰였어요."
+  },
+  r_espana: {
+    teaser: "48개 타일 벤치와 스타워즈 나부 행성",
+    body: "1929년 이베로-아메리카 박람회를 위해 지어진 반원형 광장이에요. 반원을 따라 스페인 48개 주의 역사와 지도가 아술레호 타일 벤치로 쭉 늘어서 있는데, 스페인 사람들은 자기 고향 벤치 앞에서 사진 찍는 게 국룰이에요. 영화 〈스타워즈〉에서 아나킨과 파드메가 걷던 나부 행성 궁전 촬영지이기도 해요."
+  },
+  r_rincon: {
+    teaser: "1670년 개업 · 바 위에 분필로 적는 계산서",
+    body: "1670년 문 연 세비야에서 가장 오래된 타파스 바예요. 입구 쪽 스탠딩 나무 바에 서서 시금치 병아리콩 스튜나 하몽을 시키면, 바텐더가 종이 영수증 대신 눈앞의 나무 테이블 위에 분필로 금액을 쓱쓱 적어 두고 다 먹으면 한꺼번에 계산해 주는 350년 된 전통이 지금도 남아 있어요."
+  }
+};
+
 const PLACES = {
   eurostars: {
     city: "madrid", short: "유로스타스 리리카",
@@ -1212,7 +1295,7 @@ function updateStats() {
   document.getElementById("wishStat").textContent = seenWish.size + "곳 ❤️";
 }
 
-function makePlaceActions(placeKey, extraLink, wishId) {
+function makePlaceActions(placeKey, extraLink, wishId, storyId) {
   const acts = document.createElement("div");
   acts.className = "item-actions";
   if (placeKey && PLACES[placeKey]) {
@@ -1250,6 +1333,21 @@ function makePlaceActions(placeKey, extraLink, wishId) {
     a.target = "_blank";
     a.textContent = extraLink.label;
     acts.appendChild(a);
+  }
+  if (storyId && STORIES[storyId]) {
+    const sBtn = document.createElement("button");
+    sBtn.className = "act-btn story-btn";
+    sBtn.textContent = "📖 이야기·전설";
+    sBtn.addEventListener("click", () => {
+      const card = sBtn.closest(".item");
+      const drawer = card && card.querySelector(".story-drawer");
+      if (!drawer) return;
+      const open = !drawer.classList.contains("open");
+      drawer.classList.toggle("open", open);
+      sBtn.classList.toggle("open", open);
+      sBtn.textContent = open ? "📖 이야기 접기" : "📖 이야기·전설";
+    });
+    acts.appendChild(sBtn);
   }
   return acts;
 }
@@ -1336,8 +1434,14 @@ function renderTimeline() {
         noteEl.textContent = it.note;
         body.appendChild(noteEl);
       }
-      if (it.place || it.link) {
-        body.appendChild(makePlaceActions(it.place, it.link, null));
+      if (it.place || it.link || STORIES[it.id]) {
+        body.appendChild(makePlaceActions(it.place, it.link, null, it.id));
+      }
+      if (STORIES[it.id]) {
+        const dr = document.createElement("div");
+        dr.className = "story-drawer";
+        dr.innerHTML = `<p class="story-teaser">✨ ${STORIES[it.id].teaser}</p><p class="story-body">${STORIES[it.id].body}</p>`;
+        body.appendChild(dr);
       }
 
       row.appendChild(chk);
@@ -1440,7 +1544,13 @@ function renderRecs() {
         card.appendChild(noteEl);
       }
 
-      card.appendChild(makePlaceActions(it.place, it.link || null, it.id));
+      card.appendChild(makePlaceActions(it.place, it.link || null, it.id, it.id));
+      if (STORIES[it.id]) {
+        const dr = document.createElement("div");
+        dr.className = "story-drawer";
+        dr.innerHTML = `<p class="story-teaser">✨ ${STORIES[it.id].teaser}</p><p class="story-body">${STORIES[it.id].body}</p>`;
+        card.appendChild(dr);
+      }
       list.appendChild(card);
     });
 
