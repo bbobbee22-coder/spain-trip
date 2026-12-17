@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="스페인 여행">
+<meta name="theme-color" content="#C84B31">
+<title>보경 &amp; 준영 스페인 여행</title>
+<style>
+  :root {
+    --bg: #FBF7F0;
+    --bg-elev: #FFFFFF;
+    --bg-soft: #F3ECE0;
+    --ink: #231F1E;
+    --muted: #6E655F;
+    --line: rgba(35, 31, 30, 0.10);
+    --terracotta: #C84B31;
+    --terracotta-soft: rgba(200, 75, 49, 0.11);
+    --gold: #C9821E;
+    --gold-soft: rgba(201, 130, 30, 0.14);
+    --azulejo: #1E4D6B;
+    --azulejo-soft: rgba(30, 77, 107, 0.10);
+    --olive: #4F6D48;
+    --olive-soft: rgba(79, 109, 72, 0.12);
+    --wine: #8B2635;
+    --wine-soft: rgba(139, 38, 53, 0.10);
+    --shadow: 0 8px 24px rgba(56, 38, 22, 0.07);
+    --radius: 18px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151210;
+      --bg-elev: #211C19;
+      --bg-soft: #2A2420;
+      --ink: #F5EFE6;
+      --muted: #A99F96;
+      --line: rgba(245, 239, 230, 0.10);
+      --terracotta: #E26D53;
+      --terracotta-soft: rgba(226, 109, 83, 0.16);
+      --gold: #F0AE4A;
+      --gold-soft: rgba(240, 174, 74, 0.16);
+      --azulejo: #6EA9CF;
+      --azulejo-soft: rgba(110, 169, 207, 0.15);
+      --olive: #82AD78;
+      --olive-soft: rgba(130, 173, 120, 0.16);
+      --wine: #E07A89;
+      --wine-soft: rgba(224, 122, 137, 0.16);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+    line-height: 1.5;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    padding-bottom: calc(34px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 14px 15px 24px;
+  }
+
+  /* Hero Boarding Header */
+  .hero {
+    position: relative;
+    background: linear-gradient(135deg, #C84B31 0%, #9E3024 52%, #1E4D6B 100%);
+    color: #FFFDF9;
+    border-radius: 22px;
+    padding: 18px 18px 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -24px; top: -24px;
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,216,138,0.28) 0%, rgba(255,216,138,0) 70%);
+    pointer-events: none;
+  }
+  .hero-top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 6px;
+  }
+  .hero-kicker {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px; letter-spacing: 0.10em; text-transform: uppercase;
+    opacity: 0.88; white-space: nowrap;
+  }
+  .hero-pill {
+    font-size: 11px; font-weight: 600; white-space: nowrap;
+    background: rgba(255, 255, 255, 0.18);
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .hero h1 {
+    margin: 0 0 5px;
+    font-size: 22px; font-weight: 800; letter-spacing: -0.02em;
+  }
+  .route-line {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+    font-size: 12.5px; opacity: 0.94; margin-bottom: 12px;
+  }
+  .route-dot { opacity: 0.6; }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+    border-top: 1px dashed rgba(255,255,255,0.28);
+    padding-top: 10px;
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.13);
+    border-radius: 12px; padding: 7px 10px;
+  }
+  .stat-label { font-size: 11px; opacity: 0.82; white-space: nowrap; }
+  .stat-val { font-size: 14px; font-weight: 700; margin-top: 1px; white-space: nowrap; }
+
+  /* Mode Switcher */
+  .mode-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 14px;
+    background: var(--bg-soft);
+    padding: 5px;
+    border-radius: 15px;
+    border: 1px solid var(--line);
+  }
+  .mode-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 9px 4px;
+    border-radius: 11px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .mode-btn.active {
+    background: var(--bg-elev);
+    color: var(--ink);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  /* Two-column layout on wide screens */
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (min-width: 840px) {
+    .layout {
+      grid-template-columns: 380px minmax(0, 1fr);
+    }
+    .map-col {
+      position: sticky;
+      top: 14px;
+    }
+  }
+  .map-col, main { min-width: 0; }
+
+  /* Boutique Map Card */
+  .map-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    padding: 14px;
+    overflow: hidden;
+  }
+  .map-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 10px;
+  }
+  .map-title {
+    font-size: 15px; font-weight: 700;
+    display: flex; align-items: center; gap: 6px; white-space: nowrap;
+  }
+  .city-tabs {
+    display: flex; gap: 5px; overflow-x: auto;
+    scrollbar-width: none; min-width: 0;
+  }
+  .city-tabs::-webkit-scrollbar { display: none; }
+  .city-chip {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    background: var(--bg-soft);
+    color: var(--muted);
+    font-size: 11.5px; font-weight: 700;
+    padding: 4px 10px; border-radius: 999px;
+    cursor: pointer; white-space: nowrap;
+  }
+  .city-chip.active {
+    background: var(--azulejo);
+    color: #fff;
+    border-color: var(--azulejo);
+  }
+
+  .place-strip {
+    display: flex; flex-wrap: nowrap; gap: 6px;
+    overflow-x: auto;
+    padding: 2px 0 10px;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .place-strip::-webkit-scrollbar { display: none; }
+  .place-pill {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 12px; font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .place-pill.active {
+    background: var(--terracotta);
+    color: #fff;
+    border-color: var(--terracotta);
+    box-shadow: 0 3px 10px rgba(200, 75, 49, 0.22);
+  }
+
+  .map-svg-wrap {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--bg-soft);
+  }
+  .map-svg-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .map-info {
+    margin-top: 11px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .map-place-name {
+    font-size: 14.5px; font-weight: 700; margin: 0;
+    line-height: 1.35;
+  }
+  .map-place-addr {
+    font-size: 12px; color: var(--muted); margin: 3px 0 9px;
+    line-height: 1.4;
+  }
+  .map-link-full {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%;
+    font-size: 13px; font-weight: 700;
+    color: #fff;
+    background: var(--azulejo);
+    padding: 10px 12px; border-radius: 11px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* Panels */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .day-strip-wrap { min-width: 0; margin-bottom: 12px; }
+  .day-strip {
+    display: flex; gap: 7px; overflow-x: auto;
+    padding: 2px 0 6px; scrollbar-width: none;
+  }
+  .day-strip::-webkit-scrollbar { display: none; }
+  .day-btn {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    background: var(--bg-elev);
+    color: var(--ink);
+    padding: 7px 12px;
+    border-radius: 12px;
+    font-size: 12.5px; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
+  }
+  .day-btn.active {
+    background: var(--terracotta);
+    color: #fff;
+    border-color: var(--terracotta);
+  }
+
+  .day-section { margin-bottom: 18px; }
+  .day-section.hidden { display: none; }
+  .day-header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; padding: 0 2px 8px; flex-wrap: wrap;
+  }
+  .day-title {
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    font-size: 15.5px; font-weight: 700;
+  }
+  .day-badge {
+    font-size: 11px; font-weight: 700; white-space: nowrap;
+    padding: 3px 9px; border-radius: 999px;
+    background: var(--gold-soft); color: var(--gold);
+  }
+  .day-badge.bday { background: var(--terracotta-soft); color: var(--terracotta); }
+  .day-badge.rec { background: var(--wine-soft); color: var(--wine); }
+  .day-city { font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+
+  .timeline { display: flex; flex-direction: column; gap: 10px; }
+  .item {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 13px 14px;
+    box-shadow: 0 3px 12px rgba(35, 31, 30, 0.04);
+  }
+  .item.checked { opacity: 0.60; }
+  .item-row { display: flex; align-items: flex-start; gap: 10px; }
+  .check-btn {
+    flex: 0 0 auto;
+    width: 22px; height: 22px; margin-top: 2px;
+    border-radius: 7px;
+    border: 1.8px solid var(--muted);
+    background: transparent; color: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 13px; font-weight: 700; padding: 0;
+  }
+  .item.checked .check-btn { background: var(--olive); border-color: var(--olive); }
+  .item-body { flex: 1 1 auto; min-width: 0; }
+  .item-top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; flex-wrap: wrap;
+  }
+  .item-time {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px; font-weight: 700; color: var(--terracotta);
+    white-space: nowrap;
+  }
+  .item-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-size: 11px; font-weight: 600; white-space: nowrap;
+    padding: 2px 8px; border-radius: 999px;
+    background: var(--bg-soft); color: var(--muted);
+  }
+  .tag.book { background: var(--azulejo-soft); color: var(--azulejo); }
+  .tag.warn { background: var(--gold-soft); color: var(--gold); }
+  .tag.done { background: var(--olive-soft); color: var(--olive); }
+  .tag.wine { background: var(--wine-soft); color: var(--wine); }
+  .tag.walk { background: var(--terracotta-soft); color: var(--terracotta); }
+
+  .item-title { margin: 4px 0 0; font-size: 15px; font-weight: 700; }
+  .item.checked .item-title { text-decoration: line-through; }
+  .item-sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .item-note {
+    margin: 7px 0 0; padding: 8px 10px; border-radius: 10px;
+    background: var(--bg-soft); font-size: 12.5px; color: var(--ink);
+  }
+  .item-actions { margin-top: 9px; display: flex; flex-wrap: wrap; gap: 7px; }
+  .act-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; font-weight: 600; white-space: nowrap;
+    padding: 6px 10px; border-radius: 9px;
+    border: 1px solid var(--line);
+    background: var(--bg); color: var(--ink);
+    text-decoration: none; cursor: pointer;
+  }
+  .act-btn.map-btn {
+    border-color: rgba(200, 75, 49, 0.30);
+    color: var(--terracotta); background: var(--terracotta-soft);
+  }
+  .act-btn.gmap-btn {
+    border-color: rgba(30, 77, 107, 0.28);
+    color: var(--azulejo); background: var(--azulejo-soft);
+  }
+  .act-btn.wish-btn.wished {
+    border-color: rgba(139, 38, 53, 0.35);
+    color: var(--wine); background: var(--wine-soft);
+  }
+
+  .rec-banner {
+    background: var(--wine-soft);
+    border: 1px solid rgba(139, 38, 53, 0.22);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    font-size: 13px;
+  }
+  .rec-banner strong { color: var(--wine); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <span class="hero-kicker">SPAIN WINTER TRIP · 2026–2027</span>
+      <span class="hero-pill">12.31 – 1.10 · 11일</span>
+    </div>
+    <h1>보경 &amp; 준영 스페인 여행 🇪🇸</h1>
+    <div class="route-line">
+      <span>부산</span><span class="route-dot">→</span>
+      <span>상하이</span><span class="route-dot">→</span>
+      <span>마드리드</span><span class="route-dot">→</span>
+      <span>그라나다</span><span class="route-dot">→</span>
+      <span>세비야</span><span class="route-dot">→</span>
+      <span>마드리드</span><span class="route-dot">→</span>
+      <span>부산</span>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-box">
+        <div class="stat-label">일정 체크</div>
+        <div class="stat-val" id="progressStat">0 / 21</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">찜한 추천</div>
+        <div class="stat-val" id="wishStat">0곳 ❤️</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">특별한 날</div>
+        <div class="stat-val">1.6 생일 🎂</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mode-bar" id="modeBar">
+    <button class="mode-btn active" data-mode="fixed">📅 확정 일정</button>
+    <button class="mode-btn" data-mode="recs">🍷 빈 날·맛집 추천</button>
+    <button class="mode-btn" data-mode="prep">🎒 준비·꿀팁</button>
+  </nav>
+
+  <div class="layout">
+    <aside class="map-col">
+      <div class="map-card">
+        <div class="map-head">
+          <div class="map-title">🗺️ 스페인 루트 지도</div>
+          <div class="city-tabs" id="cityTabs">
+            <button class="city-chip active" data-city="madrid">마드리드</button>
+            <button class="city-chip" data-city="granada">그라나다</button>
+            <button class="city-chip" data-city="sevilla">세비야</button>
+            <button class="city-chip" data-city="all">전체</button>
+          </div>
+        </div>
+        <div class="place-strip" id="placePills"></div>
+        <div class="map-svg-wrap" id="svgMapWrap"></div>
+        <div class="map-info">
+          <p class="map-place-name" id="mapPlaceName">유로스타스 카사 드 라 리리카</p>
+          <p class="map-place-addr" id="mapPlaceAddr">C. de la Aduana, 19, Centro, 28013 Madrid</p>
+          <a class="map-link-full" id="mapExternalLink" href="https://maps.google.com/?cid=8494376688828485818&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank">구글맵 앱에서 열기 ↗</a>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <section class="panel active" id="panel-fixed">
+        <div class="day-strip-wrap">
+          <div class="day-strip" id="dayStrip">
+            <button class="day-btn active" data-day="all">전체</button>
+            <button class="day-btn" data-day="d1">12.31~1.1 마드리드</button>
+            <button class="day-btn" data-day="d4">1.4 그라나다</button>
+            <button class="day-btn" data-day="d5">1.5 알함브라·하맘</button>
+            <button class="day-btn" data-day="d6">1.6 🎂 세비야</button>
+            <button class="day-btn" data-day="d8">1.8 마드리드</button>
+            <button class="day-btn" data-day="d9">1.9~10 귀국</button>
+          </div>
+        </div>
+        <div id="timelineRoot"></div>
+      </section>
+
+      <section class="panel" id="panel-recs">
+        <div class="rec-banner">
+          <strong>확정 일정과 분리된 뚜벅이 동선 추천</strong>이에요! 👟<br>
+          숙소 출발 기준으로 <strong>왔다 갔다 안 하고 한 번에 도는 순서</strong>로 짰어요. <strong>구글맵 열기 ↗</strong> 누르면 바로 길찾기 연결돼요!
+        </div>
+        <div id="recsRoot"></div>
+      </section>
+
+      <section class="panel" id="panel-prep">
+        <div id="prepRoot"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+const PLACES = {
+  eurostars: {
+    city: "madrid", short: "유로스타스 리리카",
+    name: "유로스타스 카사 드 라 리리카 (Eurostars Casa de la Lírica)",
+    addr: "C. de la Aduana, 19, Centro, 28013 Madrid",
+    url: "https://maps.google.com/?cid=8494376688828485818&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+  madrid_bus: {
+    city: "madrid", short: "남부 버스터미널",
+    name: "마드리드 남부 버스터미널 (Estación Sur)",
+    addr: "C. de Méndez Álvaro, 83, Arganzuela, 28045 Madrid",
+    url: "https://maps.google.com/?cid=296950870734215321&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+  atocha: {
+    city: "madrid", short: "아토차역",
+    name: "마드리드 아토차역 (Puerta de Atocha)",
+    addr: "Pl. del Emperador Carlos V, Arganzuela, 28045 Madrid",
+    url: "https://maps.google.com/?cid=4127542197499528027&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+  posada: {
+    city: "madrid", short: "Posada del León",
+    name: "Posada del León de Oro Boutique Hotel",
+    addr: "C. de la Cava Baja, 12, Centro, 28005 Madrid",
+    url: "https://maps.google.com/?cid=16120056129374585047&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+  mad_airport: {
+    city: "madrid", short: "마드리드 공항",
+    name: "아돌포 수아레스 마드리드 바라하스 국제공항",
+    addr: "Av de la Hispanidad, s/n, 28042 Madrid",
+    url: "https://maps.google.com/?cid=7959872553613643503&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+  royal_palace: {
+    city: "madrid", short: "마드리드 왕궁",
+    name: "마드리드 왕궁 (Palacio Real)",
+    addr: "Centro, 28071 Madrid · 매일 10:00~18:00 (일 ~15:00)",
+    url: "https://maps.google.com/?cid=3350656655825979473&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+  prado: {
+    city: "madrid", short: "프라도 미술관",
+    name: "프라도 미술관 (Museo del Prado)",
+    addr: "Retiro, 28014 Madrid · 무료 토 18~20 / 일 17~19시",
+    url: "https://maps.google.com/?cid=1194844223299225690&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+  retiro: {
+    city: "madrid", short: "레티로 공원",
+    name: "레티로 공원 (Parque de El Retiro)",
+    addr: "Retiro, 28009 Madrid · 유리궁전 & 보트 산책",
+    url: "https://maps.google.com/?cid=11415542133959205806&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+  san_miguel: {
+    city: "madrid", short: "산 미겔 시장",
+    name: "산 미겔 시장 (Mercado de San Miguel)",
+    addr: "Pl. de San Miguel, s/n, Centro, 28005 Madrid",
+    url: "https://maps.google.com/?cid=1598750187957883112&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+  bar_rocio: {
+    city: "madrid", short: "Bar El Rocío",
+    name: "Bar El Rocío (매운 홍합 & 샹그리아)",
+    addr: "Pje. de Mathéu, 2, Centro, 28012 Madrid",
+    url: "https://maps.google.com/?cid=7779582359603964788&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+  champinon: {
+    city: "madrid", short: "메손 델 참피뇬",
+    name: "메손 델 참피뇬 (양송이 타파스 & 샹그리아)",
+    addr: "Cava de San Miguel, 17, Centro, 28005 Madrid",
+    url: "https://maps.google.com/?cid=13797556486748284960&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+  malaspina: {
+    city: "madrid", short: "Malaspina",
+    name: "Malaspina (가성비 로컬 타파스 바)",
+    addr: "C. de Cádiz, 9, Centro, 28012 Madrid",
+    url: "https://maps.google.com/?cid=17034770513427799135&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+  la_concha: {
+    city: "madrid", short: "Taberna La Concha",
+    name: "Taberna LA CONCHA (라 라티나 베르무트·타파스)",
+    addr: "C. de la Cava Baja, 7, Centro, 28005 Madrid",
+    url: "https://maps.google.com/?cid=5207724359404973078&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+  san_gines: {
+    city: "madrid", short: "산 히네스 츄러스",
+    name: "산 히네스 (Chocolatería San Ginés)",
+    addr: "Pasadizo de San Ginés, 5, Centro, 28013 Madrid",
+    url: "https://maps.google.com/?cid=7536165071040463829&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+
+  granada_bus: {
+    city: "granada", short: "그라나다 터미널",
+    name: "그라나다 버스터미널 (Estación de Autobuses)",
+    addr: "Av. de Juan Pablo II, s/n, Norte, 18014 Granada",
+    url: "https://maps.google.com/?cid=11589081895402810863&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+  granada_hotel: {
+    city: "granada", short: "호텔 그라나다 센터",
+    name: "호텔 그라나다 센터 (Hotel Granada Center)",
+    addr: "Av. de Fuente Nueva, 7, Centro, 18002 Granada",
+    url: "https://maps.google.com/?cid=12896079628863420448&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+  nicolas: {
+    city: "granada", short: "성 니콜라스 전망대",
+    name: "성 니콜라스 전망대 (Mirador de San Nicolás)",
+    addr: "Plaza Mirador de San Nicolás, 2, Albaicín, 18010 Granada",
+    url: "https://maps.google.com/?cid=6466725129058215064&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+  trastienda: {
+    city: "granada", short: "La Trastienda",
+    name: "La Trastienda (하몽 & 타파스)",
+    addr: "Pl. de Cuchilleros, 11, Centro, 18009 Granada",
+    url: "https://maps.google.com/?cid=13058840353648448901&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+  alhambra: {
+    city: "granada", short: "알함브라 궁전",
+    name: "알함브라 궁전 (Alhambra)",
+    addr: "C. Real de la Alhambra, s/n, Centro, 18009 Granada",
+    url: "https://maps.google.com/?cid=9263290833302561407&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+  hammam: {
+    city: "granada", short: "하맘 그라나다",
+    name: "Hammam Al Ándalus Granada",
+    addr: "C. Sta. Ana, 16, Centro, 18009 Granada · ☎ 958 91 31 25",
+    url: "https://maps.google.com/?cid=711097800620482387&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+
+  sevilla_bus: {
+    city: "sevilla", short: "플라사데아르마스",
+    name: "세비야 플라사데아르마스 버스터미널",
+    addr: "Puente del Cristo de la Expiración, 2, 41001 Sevilla",
+    url: "https://maps.google.com/?cid=132650038504147513&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+  petit_palace: {
+    city: "sevilla", short: "프티 팰리스",
+    name: "프티 팰리스 마르케스 산타 아나",
+    addr: "C. Jimios, 9, 11, Casco Antiguo, 41001 Sevilla",
+    url: "https://maps.google.com/?cid=16745812670083046141&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+  santa_justa: {
+    city: "sevilla", short: "산타후스타역",
+    name: "세비야 산타후스타역 (Sevilla-Santa Justa)",
+    addr: "C. Joaquin Morales y Torres, 41003 Sevilla",
+    url: "https://maps.google.com/?cid=2263815869433516212&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+  sev_cathedral: {
+    city: "sevilla", short: "세비야 대성당",
+    name: "세비야 대성당 & 히랄다 탑",
+    addr: "Av. de la Constitución, s/n, 41004 Sevilla · 11:00~18:00",
+    url: "https://maps.google.com/?cid=16473499337161076197&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+  alcazar_sev: {
+    city: "sevilla", short: "세비야 알카사르",
+    name: "세비야 알카사르 (Real Alcázar)",
+    addr: "Casco Antiguo, 41004 Sevilla · 09:30~19:00",
+    url: "https://maps.google.com/?cid=13450412327761477255&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+  plaza_espana: {
+    city: "sevilla", short: "스페인 광장",
+    name: "세비야 스페인 광장 (Plaza de España)",
+    addr: "Av. Isabel la Católica, 41004 Sevilla · 무료 개방",
+    url: "https://maps.google.com/?cid=9882856811052390969&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+  setas: {
+    city: "sevilla", short: "메트로폴 파라솔",
+    name: "메트로폴 파라솔 (라스 세타스 데 세비야)",
+    addr: "Pl. de la Encarnación, s/n, 41003 Sevilla · ~23:45",
+    url: "https://maps.google.com/?cid=13665238956315169476&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+  rinconcillo: {
+    city: "sevilla", short: "엘 린콘시요",
+    name: "El Rinconcillo (1670년 세비야 최고령 타파스 바)",
+    addr: "C. Gerona, 40, Casco Antiguo, 41003 Sevilla",
+    url: "https://maps.google.com/?cid=3504562103471860256&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+  el_pasaje: {
+    city: "sevilla", short: "엘 파사제 타파스",
+    name: "El Pasaje Tapas (이베리코 타다끼 & 샹그리아)",
+    addr: "Pje. de Vila, 8, Casco Antiguo, 41004 Sevilla",
+    url: "https://maps.google.com/?cid=16017706556941537455&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  },
+  bodega_sc: {
+    city: "sevilla", short: "보데가 산타크루즈",
+    name: "Bodega Santa Cruz Las Columnas (꿀가지 & 타파스)",
+    addr: "C. Rodrigo Caro, 1, Casco Antiguo, 41004 Sevilla",
+    url: "https://maps.google.com/?cid=5255774528850342695&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA"
+  }
+};
+
+const DAYS = [
+  {
+    id: "d1",
+    date: "12월 31일(목) ~ 1월 1일(금)",
+    city: "부산 → 상하이 → 마드리드",
+    badge: "출국 · 도착",
+    bday: false,
+    items: [
+      { id: "i1", time: "12.31 17:50", title: "부산 출발 → 18:55 상하이 도착", sub: "비행 2시간 5분 · 경유 대기 5시간 55분", tags: [{text:"항공", cls:""}] },
+      { id: "i2", time: "1.1 00:50", title: "상하이 출발 → 08:00 마드리드 도착", sub: "비행 14시간 10분", place: "mad_airport", tags: [{text:"항공", cls:""}], link: { label: "우버 타는 곳 ↗", url: "https://m.blog.naver.com/sslego80/224298293475" } },
+      { id: "i3", time: "1.1 09:00", title: "유로스타스 카사 드 라 리리카 짐 맡기기", sub: "공항에서 우버 약 17분 이동 · Eurostars Casa de la Lírica", place: "eurostars", tags: [{text:"준영 트립비토즈", cls:"book"}], note: "💡 1월 1일 신정은 왕궁·프라도 등 명소가 휴관이라, 짐 맡기고 솔 광장~마요르 광장 가볍게 산책 + 타파스로 시작하기 좋아요." }
+    ]
+  },
+  {
+    id: "d4",
+    date: "1월 4일(월)",
+    city: "마드리드 → 그라나다",
+    badge: "버스 이동",
+    bday: false,
+    items: [
+      { id: "i4", time: "09:30", title: "유로스타스 카사 드 라 리리카 체크아웃", sub: "마드리드 남부 버스터미널로 이동", place: "eurostars" },
+      { id: "i5", time: "10:00", title: "마드리드 남부 버스터미널 도착", sub: "출발 시각 30분 전 도착 필수!", place: "madrid_bus", tags: [{text:"30분 전 도착", cls:"warn"}], link: { label: "버스 타는 법 ↗", url: "https://m.blog.naver.com/beatitudo91/224404188732" } },
+      { id: "i6", time: "10:30", title: "마드리드 → 그라나다 버스 이동", sub: "15:00 그라나다 버스터미널 도착", place: "granada_bus", tags: [{text:"준영 오미오", cls:"book"}] },
+      { id: "i7", time: "16:00", title: "호텔 그라나다 센터 체크인", sub: "터미널에서 우버 10분 이동", place: "granada_hotel", tags: [{text:"보경 아고다", cls:"book"}] },
+      { id: "i8", time: "17:00", title: "성 니콜라스 전망대에서 일몰 보기", sub: "알바이신 지구 알함브라 뷰 포인트", place: "nicolas" },
+      { id: "i9", time: "19:30", title: "La Trastienda에서 하몽에 타파스", sub: "저녁 오픈 19:30 (일요일 휴무)", place: "trastienda" }
+    ]
+  },
+  {
+    id: "d5",
+    date: "1월 5일(화)",
+    city: "그라나다",
+    badge: "알함브라 · 하맘",
+    bday: false,
+    items: [
+      { id: "i10", time: "11:00", title: "알함브라 궁전 구경", sub: "14:00 근처 산책로 → 15:00 근처 공원 산책", place: "alhambra", note: "💡 알함브라 티켓 버리지 마세요! 저녁 하맘 5%(3~4유로) 할인용" },
+      { id: "i11", time: "19:40", title: "하맘 그라나다 도착 (20분 전 도착)", sub: "Santa Ana Street, 16 · ☎ 958 91 31 25", place: "hammam", tags: [{text:"수영복 지참", cls:"warn"}] },
+      { id: "i12", time: "20:00", title: "하맘 그라나다 사우나 & 마사지 (MIMMA 30)", sub: "남녀 혼탕 · 예약 완료", place: "hammam", tags: [{text:"예약완료", cls:"done"}], note: "✔️ 수영복 챙기기 · 알함브라 티켓 지참 시 5% 할인" }
+    ]
+  },
+  {
+    id: "d6",
+    date: "1월 6일(수)",
+    city: "그라나다 → 세비야",
+    badge: "🎂 보경님 생일!",
+    bday: true,
+    items: [
+      { id: "i13", time: "10:00", title: "호텔 그라나다 센터 체크아웃", sub: "10:30 우버 10분 이동 → 그라나다 버스터미널 도착", place: "granada_bus" },
+      { id: "i14", time: "11:00", title: "그라나다 → 세비야 버스 이동", sub: "14:00 세비야 플라사데아르마스 버스터미널 도착", place: "sevilla_bus", tags: [{text:"준영 오미오", cls:"book"}] },
+      { id: "i15", time: "15:00", title: "프티 팰리스 마르케스 산타 아나 체크인", sub: "Petit Palace Marqués Santa Ana", place: "petit_palace", tags: [{text:"준영 호텔스닷컴", cls:"book"}], note: "🎂 생일 축하해요! 저녁엔 호텔 도보 5분 거리 '엘 파사제'에서 이베리코 타다끼 + 과일 샹그리아로 생일 만찬 어때요?" }
+    ]
+  },
+  {
+    id: "d8",
+    date: "1월 8일(금)",
+    city: "세비야 → 마드리드",
+    badge: "기차 이동",
+    bday: false,
+    items: [
+      { id: "i16", time: "08:30", title: "프티 팰리스 마르케스 산타 아나 체크아웃", sub: "09:00 우버 15분 이동 → 세비야 산타후스타역 도착", place: "santa_justa" },
+      { id: "i17", time: "09:34", title: "세비야 → 마드리드 기차 이동", sub: "12:12 마드리드 아토차역 도착 (원문 '그라나다' 오타 정리)", place: "atocha", tags: [{text:"준영 오미오", cls:"book"}] },
+      { id: "i18", time: "13:00", title: "Posada del León de Oro 짐 맡기기", sub: "부티크 호텔 · 라 라티나 타파스 골목 바로 위!", place: "posada", tags: [{text:"준영 부킹닷컴", cls:"book"}], note: "🍷 호텔 바로 옆 Cava Baja 거리가 타파스 명소예요! 도보 1분 Taberna La Concha에서 마지막 밤 한 잔 딱 좋아요." }
+    ]
+  },
+  {
+    id: "d9",
+    date: "1월 9일(토) ~ 1월 10일(일)",
+    city: "마드리드 → 상하이 → 부산",
+    badge: "귀국",
+    bday: false,
+    items: [
+      { id: "i19", time: "1.9 07:30", title: "Posada del León de Oro 체크아웃 → 공항 이동", sub: "10:30 마드리드 출발", place: "mad_airport" },
+      { id: "i20", time: "1.10 06:20", title: "상하이 도착 (12시간 50분 비행)", sub: "경유 대기 2시간 30분", tags: [{text:"항공", cls:""}] },
+      { id: "i21", time: "1.10 08:50", title: "상하이 출발 → 11:35 부산 도착", sub: "비행 1시간 45분 · 집으로!", tags: [{text:"귀국", cls:"done"}] }
+    ]
+  }
+];
+
+const RECS = [
+  {
+    groupTitle: "1월 2일(토) · 마드리드 서부 뚜벅이 한 바퀴",
+    badge: "도보 연결 동선",
+    items: [
+      { id: "r_palace", tag: "① 10:00 시작", title: "마드리드 왕궁 (Palacio Real)", sub: "유로스타스 호텔에서 메트로(2정거장) 또는 평지 도보 14분. 오전에 왕궁부터 보면 체력이 제일 좋아요.", place: "royal_palace", tags: [{text:"호텔→14분", cls:"walk"}, {text:"10:00~18:00", cls:"book"}] },
+      { id: "r_sanmiguel", tag: "② 12:00 점심", title: "산 미겔 시장 & 마요르 광장", sub: "왕궁에서 도보 6분! 시장 안팎에서 가볍게 타파스·하몽·샹그리아 한 잔씩 요기하기 딱 좋아요.", place: "san_miguel", tags: [{text:"왕궁→도보 6분", cls:"walk"}, {text:"타파스·샹그리아", cls:"wine"}] },
+      { id: "r_churros", tag: "③ 13:30 간식", title: "산 히네스 츄러스 (San Ginés)", sub: "산 미겔 시장에서 도보 3분! 진한 핫초코에 츄러스 먹고 솔 광장 거쳐 호텔에서 잠깐 발 쉬기 좋아요(도보 6분).", place: "san_gines", tags: [{text:"시장→도보 3분", cls:"walk"}, {text:"호텔 도보 6분", cls:"done"}] },
+      { id: "r_rocio", tag: "④ 19:00 저녁", title: "Bar El Rocío (매운 홍합 + 샹그리아 · ★4.3)", sub: "호텔에서 도보 3분! 얼큰한 매운 홍합 스튜 + 양송이 구이 + 진한 샹그리아로 하루 마무리. ('보통 매운맛' 추천!)", place: "bar_rocio", tags: [{text:"호텔→도보 3분", cls:"walk"}, {text:"샹그리아 강추", cls:"wine"}] }
+    ]
+  },
+  {
+    groupTitle: "1월 3일(일) · 마드리드 동부 공원·미술관 + 타파스",
+    badge: "체력 안배 코스",
+    items: [
+      { id: "r_retiro", tag: "① 11:30 산책", title: "레티로 공원 & 유리궁전", sub: "호텔 앞 메트로(2정거장) 타고 공원으로 이동하면 다리 안 아파요! 햇살 받으며 여유롭게 산책.", place: "retiro", tags: [{text:"메트로 5분", cls:"walk"}, {text:"무료", cls:"done"}] },
+      { id: "r_prado", tag: "② 17:00 무료", title: "프라도 미술관 (일요일 17~19시 무료입장)", sub: "레티로 공원 서쪽 출구 바로 앞(도보 3분)! 무료 타임 30분 전쯤 줄 서면 딱 좋아요.", place: "prado", tags: [{text:"공원→도보 3분", cls:"walk"}, {text:"일 17시 무료", cls:"warn"}] },
+      { id: "r_champinon", tag: "③ 19:30 저녁", title: "메손 델 참피뇬 (양송이 원조 + 샹그리아 · ★4.4)", sub: "미술관에서 메트로/우버(6분) 타고 마요르 광장 옆으로! 철판 양송이 구이 + 진국 샹그리아 조합.", place: "champinon", tags: [{text:"한국어 태블릿", cls:"book"}, {text:"샹그리아 강추", cls:"wine"}], note: "💡 같은 골목 근처 Malaspina(도보 5분)나 1.8 숙소 앞 Taberna La Concha도 2차로 좋아요." },
+      { id: "r_daytrip", tag: "근교 옵션", title: "톨레도 당일치기 (1.2 또는 1.3 하루 대체)", sub: "아토차역 고속열차 30분! 뚜벅이라면 톨레도역→구시가지 갈 때 택시(5분)나 무료 대형 에스컬레이터 타면 오르막 안 걸어도 돼요.", place: "atocha", tags: [{text:"기차 30분", cls:"book"}, {text:"오르막 피하기 팁", cls:"done"}] }
+    ]
+  },
+  {
+    groupTitle: "1월 7일(목) · 세비야 뚜벅이 최적 한 바퀴",
+    badge: "전부 도보 5분권",
+    items: [
+      { id: "r_sev_cat", tag: "① 11:00 오전", title: "세비야 대성당 & 히랄다 탑", sub: "숙소(프티 팰리스)에서 도보 4분! 오렌지 정원과 대성당 관람. (겨울엔 11시 오픈)", place: "sev_cathedral", tags: [{text:"호텔→도보 4분", cls:"walk"}, {text:"사전예약 추천", cls:"warn"}] },
+      { id: "r_pasaje", tag: "② 13:00 점심", title: "El Pasaje Tapas (이베리코 + 샹그리아 · ★4.6)", sub: "대성당 바로 옆 골목 도보 2분! 입에서 녹는 이베리코 타다끼 + 버섯 리조또 + 과일 샹그리아. (가성비 원하면 바로 옆 '보데가 산타크루즈'!)", place: "el_pasaje", tags: [{text:"성당→도보 2분", cls:"walk"}, {text:"샹그리아 강추", cls:"wine"}] },
+      { id: "r_alcazar", tag: "③ 14:30 오후", title: "세비야 알카사르 (Real Alcázar)", sub: "식당에서 도보 3분! 이슬람+기독교 궁전과 정원이 너무 예쁜 곳. 걷기 편한 평지 위주예요.", place: "alcazar_sev", tags: [{text:"식당→도보 3분", cls:"walk"}, {text:"09:30~19:00", cls:"book"}] },
+      { id: "r_espana", tag: "④ 16:30 노을", title: "세비야 스페인 광장 (Plaza de España)", sub: "알카사르에서 공원 따라 평지 도보 12분! 해 질 녘 노을빛 아술레호 타일이 최고예요.", place: "plaza_espana", tags: [{text:"알카사르→12분", cls:"walk"}, {text:"무료 인생샷", cls:"done"}] },
+      { id: "r_rincon", tag: "⑤ 20:00 저녁", title: "El Rinconcillo (1670년 최고령 바 · ★4.3)", sub: "스페인 광장에서 우버 8분(또는 트램+도보) 이동해 분필 계산 타파스 + 샹그리아로 마무리! 가는 길에 세타스(메트로폴 파라솔) 야경 도보 3분.", place: "rinconcillo", tags: [{text:"우버 8분 추천", cls:"walk"}, {text:"350년 전통", cls:"wine"}] }
+    ]
+  },
+  {
+    groupTitle: "🍷 추가로 저장해 둘 타파스·샹그리아 찜 리스트",
+    badge: "골라 가기",
+    items: [
+      { id: "r_malaspina", tag: "마드리드 · 솔", title: "Malaspina (가성비 로컬 타파스 · ★4.3)", sub: "유로스타스 호텔 도보 4분. 감자 갈릭·스파이시 소스 + 와인/샹그리아 부담 없이 즐기기 좋아요.", place: "malaspina", tags: [{text:"가성비 갑", cls:"done"}] },
+      { id: "r_concha", tag: "마드리드 · 1.8 숙소앞", title: "Taberna LA CONCHA (베르무트 & 타파스 · ★4.5)", sub: "1.8 Posada 호텔 도보 1분! 시에스타 휴무가 없어 오후 애매한 시간에도 열려 있어요.", place: "la_concha", tags: [{text:"1.8 숙소 바로앞", cls:"wine"}] },
+      { id: "r_santacruz", tag: "세비야 · 대성당앞", title: "Bodega Santa Cruz Las Columnas (★4.4)", sub: "꿀가지 튀김 + 시금치 치즈 크림 + 레몬맥주 클라라! 가볍고 싸게 여러 개 맛보기 최고.", place: "bodega_sc", tags: [{text:"꿀가지 강추", cls:"done"}] }
+    ]
+  }
+];
+
+const PREP = [
+  { id: "p1", time: "수영복 · 티켓", title: "하맘 그라나다 준비물 챙기기", sub: "남녀 혼탕이라 수영복 필수 지참! 알함브라 궁전 티켓 지참 시 5%(3~4유로) 할인. 20분 전 도착.", tags: [{text:"1월 5일", cls:"warn"}] },
+  { id: "p2", time: "이동 · 교통", title: "마드리드 공항 우버 & 버스 터미널 가이드", sub: "1.1 공항 우버 탑승, 1.4 남부 버스터미널 30분 전 도착 필수.", tags: [{text:"블로그 참고", cls:"book"}], link1: { label: "우버 타는 곳 ↗", url: "https://m.blog.naver.com/sslego80/224298293475" }, link2: { label: "버스 타는 법 ↗", url: "https://m.blog.naver.com/beatitudo91/224404188732" } },
+  { id: "p3", time: "겨울 날씨", title: "1월 마드리드·안달루시아 옷차림 & 보습", sub: "마드리드는 낮 10℃ / 밤 3℃로 건조하고 쌀쌀해요(패딩·목도리·핸드크림·립밤 필수). 그라나다·세비야는 낮엔 포근하지만 아침저녁 일교차가 커요.", tags: [{text:"보습제 필수", cls:"done"}] },
+  { id: "p4", time: "뚜벅이 팁", title: "스페인 시내버스·메트로 트래블월렛 탭결제", sub: "세비야·마드리드 버스나 공항 이동 시 트래블월렛/트래블로그 카드 비접촉 결제가 편해요. 세비야 시내는 대부분 도보 5~10분권이라 편한 운동화 필수!", tags: [{text:"트래블카드", cls:"done"}] }
+];
+
+let activePlaceKey = "eurostars";
+let activeCity = "madrid";
+let activeDay = "all";
+
+function renderSvgMap() {
+  const wrap = document.getElementById("svgMapWrap");
+  const isMad = activeCity === "madrid" || activeCity === "all";
+  const isGra = activeCity === "granada" || activeCity === "all";
+  const isSev = activeCity === "sevilla" || activeCity === "all";
+  const p = PLACES[activePlaceKey];
+  const activePinCity = p ? p.city : "madrid";
+
+  wrap.innerHTML = `
+    <svg viewBox="0 0 360 152" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="스페인 여행 루트 지도">
+      <defs>
+        <linearGradient id="spainBg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#F7EFE2"/>
+          <stop offset="100%" stop-color="#EDE2CF"/>
+        </linearGradient>
+      </defs>
+      <rect width="360" height="152" fill="url(#spainBg)"/>
+      <path d="M55,22 L285,18 L312,55 L278,108 L215,136 L115,140 L68,125 L52,75 Z"
+            fill="#FFFDF8" stroke="#D9CBB8" stroke-width="1.5"/>
+      <text x="20" y="20" font-size="9.5" font-weight="700" fill="#8C7E72" font-family="ui-monospace, monospace">SPAIN ROUTE</text>
+      <text x="262" y="20" font-size="9" font-weight="600" fill="#1E4D6B">12.31 – 1.10</text>
+
+      <path d="M180,48 Q208,82 195,112" fill="none" stroke="#C84B31" stroke-width="2.2" stroke-dasharray="4 3"/>
+      <path d="M195,112 Q155,118 118,110" fill="none" stroke="#C9821E" stroke-width="2.2" stroke-dasharray="4 3"/>
+      <path d="M118,110 Q138,76 180,48" fill="none" stroke="#1E4D6B" stroke-width="2.2"/>
+
+      <text x="204" y="82" font-size="8.5" font-weight="700" fill="#C84B31">1.4 버스</text>
+      <text x="142" y="127" font-size="8.5" font-weight="700" fill="#C9821E">1.6 🎂버스</text>
+      <text x="115" y="76" font-size="8.5" font-weight="700" fill="#1E4D6B">1.8 기차</text>
+
+      <g class="svg-city" data-city="madrid" style="cursor:pointer">
+        <circle cx="180" cy="48" r="${activePinCity === "madrid" ? 13 : 9}" fill="${isMad ? "#C84B31" : "#B8ABA0"}" opacity="0.20"/>
+        <circle cx="180" cy="48" r="6.5" fill="${activePinCity === "madrid" ? "#C84B31" : "#1E4D6B"}" stroke="#fff" stroke-width="2"/>
+        <text x="191" y="45" font-size="11" font-weight="700" fill="#231F1E">마드리드</text>
+        <text x="191" y="56" font-size="8.5" fill="#6E655F">1.1~4 · 1.8~9</text>
+      </g>
+
+      <g class="svg-city" data-city="granada" style="cursor:pointer">
+        <circle cx="195" cy="112" r="${activePinCity === "granada" ? 13 : 9}" fill="${isGra ? "#C84B31" : "#B8ABA0"}" opacity="0.20"/>
+        <circle cx="195" cy="112" r="6.5" fill="${activePinCity === "granada" ? "#C84B31" : "#1E4D6B"}" stroke="#fff" stroke-width="2"/>
+        <text x="206" y="110" font-size="11" font-weight="700" fill="#231F1E">그라나다</text>
+        <text x="206" y="121" font-size="8.5" fill="#6E655F">1.4~6 알함브라·하맘</text>
+      </g>
+
+      <g class="svg-city" data-city="sevilla" style="cursor:pointer">
+        <circle cx="118" cy="110" r="${activePinCity === "sevilla" ? 13 : 9}" fill="${isSev ? "#C84B31" : "#B8ABA0"}" opacity="0.20"/>
+        <circle cx="118" cy="110" r="6.5" fill="${activePinCity === "sevilla" ? "#C84B31" : "#1E4D6B"}" stroke="#fff" stroke-width="2"/>
+        <text x="64" y="108" font-size="11" font-weight="700" fill="#231F1E">세비야</text>
+        <text x="58" y="119" font-size="8.5" fill="#6E655F">1.6~8 대성당</text>
+      </g>
+    </svg>
+  `;
+  wrap.querySelectorAll(".svg-city").forEach(el => {
+    el.addEventListener("click", () => {
+      const c = el.dataset.city;
+      activeCity = c;
+      document.querySelectorAll(".city-chip").forEach(ch => ch.classList.toggle("active", ch.dataset.city === c));
+      const first = Object.entries(PLACES).find(([, pl]) => pl.city === c);
+      if (first) selectPlace(first[0]);
+      else renderPlacePills();
+    });
+  });
+}
+
+function selectPlace(key) {
+  const p = PLACES[key];
+  if (!p) return;
+  activePlaceKey = key;
+  document.getElementById("mapPlaceName").textContent = p.name;
+  document.getElementById("mapPlaceAddr").textContent = p.addr;
+  document.getElementById("mapExternalLink").href = p.url;
+  renderPlacePills();
+  renderSvgMap();
+}
+
+function focusPlaceOnMap(key) {
+  const p = PLACES[key];
+  if (!p) return;
+  activeCity = p.city;
+  document.querySelectorAll(".city-chip").forEach(c => {
+    c.classList.toggle("active", c.dataset.city === activeCity);
+  });
+  selectPlace(key);
+  document.querySelector(".map-col").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function renderPlacePills() {
+  const container = document.getElementById("placePills");
+  container.innerHTML = "";
+  Object.entries(PLACES).forEach(([key, p]) => {
+    if (activeCity !== "all" && p.city !== activeCity) return;
+    const btn = document.createElement("button");
+    btn.className = "place-pill" + (key === activePlaceKey ? " active" : "");
+    btn.textContent = p.short;
+    btn.addEventListener("click", () => selectPlace(key));
+    container.appendChild(btn);
+  });
+  const activeEl = container.querySelector(".place-pill.active");
+  if (activeEl) {
+    activeEl.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  }
+}
+
+function isChecked(id) { return localStorage.getItem("spain_check_" + id) === "1"; }
+function isWished(id) { return localStorage.getItem("spain_wish_" + id) === "1"; }
+
+function updateStats() {
+  let total = 0, done = 0;
+  DAYS.forEach(d => d.items.forEach(it => { total++; if (isChecked(it.id)) done++; }));
+  document.getElementById("progressStat").textContent = done + " / " + total;
+
+  const seenWish = new Set();
+  RECS.forEach(g => g.items.forEach(it => { if (isWished(it.id)) seenWish.add(it.id); }));
+  document.getElementById("wishStat").textContent = seenWish.size + "곳 ❤️";
+}
+
+function makePlaceActions(placeKey, extraLink, wishId) {
+  const acts = document.createElement("div");
+  acts.className = "item-actions";
+  if (placeKey && PLACES[placeKey]) {
+    const gmapA = document.createElement("a");
+    gmapA.className = "act-btn gmap-btn";
+    gmapA.href = PLACES[placeKey].url;
+    gmapA.target = "_blank";
+    gmapA.textContent = "🗺️ 구글맵 열기 ↗";
+    acts.appendChild(gmapA);
+
+    const previewBtn = document.createElement("button");
+    previewBtn.className = "act-btn map-btn";
+    previewBtn.textContent = "📍 위 지도 선택";
+    previewBtn.addEventListener("click", () => focusPlaceOnMap(placeKey));
+    acts.appendChild(previewBtn);
+  }
+  if (wishId) {
+    const wBtn = document.createElement("button");
+    const wished = isWished(wishId);
+    wBtn.className = "act-btn wish-btn" + (wished ? " wished" : "");
+    wBtn.textContent = wished ? "❤️ 찜함" : "🤍 찜하기";
+    wBtn.addEventListener("click", () => {
+      const next = !isWished(wishId);
+      localStorage.setItem("spain_wish_" + wishId, next ? "1" : "0");
+      wBtn.classList.toggle("wished", next);
+      wBtn.textContent = next ? "❤️ 찜함" : "🤍 찜하기";
+      updateStats();
+    });
+    acts.appendChild(wBtn);
+  }
+  if (extraLink) {
+    const a = document.createElement("a");
+    a.className = "act-btn";
+    a.href = extraLink.url;
+    a.target = "_blank";
+    a.textContent = extraLink.label;
+    acts.appendChild(a);
+  }
+  return acts;
+}
+
+function renderTimeline() {
+  const root = document.getElementById("timelineRoot");
+  root.innerHTML = "";
+  DAYS.forEach(day => {
+    const sec = document.createElement("section");
+    sec.className = "day-section" + (activeDay !== "all" && activeDay !== day.id ? " hidden" : "");
+    sec.dataset.dayId = day.id;
+
+    const head = document.createElement("div");
+    head.className = "day-header";
+    head.innerHTML = `
+      <div class="day-title">
+        <span>💛 ${day.date}</span>
+        <span class="day-badge ${day.bday ? "bday" : ""}">${day.badge}</span>
+      </div>
+      <div class="day-city">${day.city}</div>
+    `;
+    sec.appendChild(head);
+
+    const list = document.createElement("div");
+    list.className = "timeline";
+
+    day.items.forEach(it => {
+      const card = document.createElement("article");
+      const checked = isChecked(it.id);
+      card.className = "item" + (checked ? " checked" : "");
+
+      const row = document.createElement("div");
+      row.className = "item-row";
+
+      const chk = document.createElement("button");
+      chk.className = "check-btn";
+      chk.setAttribute("aria-label", it.title + " 완료 체크");
+      chk.textContent = checked ? "✓" : "";
+      chk.addEventListener("click", () => {
+        const next = !isChecked(it.id);
+        localStorage.setItem("spain_check_" + it.id, next ? "1" : "0");
+        card.classList.toggle("checked", next);
+        chk.textContent = next ? "✓" : "";
+        updateStats();
+      });
+
+      const body = document.createElement("div");
+      body.className = "item-body";
+
+      const top = document.createElement("div");
+      top.className = "item-top";
+      const timeEl = document.createElement("span");
+      timeEl.className = "item-time";
+      timeEl.textContent = it.time;
+      top.appendChild(timeEl);
+
+      if (it.tags && it.tags.length) {
+        const tagsEl = document.createElement("div");
+        tagsEl.className = "item-tags";
+        it.tags.forEach(t => {
+          const sp = document.createElement("span");
+          sp.className = "tag " + (t.cls || "");
+          sp.textContent = t.text;
+          tagsEl.appendChild(sp);
+        });
+        top.appendChild(tagsEl);
+      }
+      body.appendChild(top);
+
+      const titleEl = document.createElement("h3");
+      titleEl.className = "item-title";
+      titleEl.textContent = it.title;
+      body.appendChild(titleEl);
+
+      if (it.sub) {
+        const subEl = document.createElement("p");
+        subEl.className = "item-sub";
+        subEl.textContent = it.sub;
+        body.appendChild(subEl);
+      }
+      if (it.note) {
+        const noteEl = document.createElement("div");
+        noteEl.className = "item-note";
+        noteEl.textContent = it.note;
+        body.appendChild(noteEl);
+      }
+      if (it.place || it.link) {
+        body.appendChild(makePlaceActions(it.place, it.link, null));
+      }
+
+      row.appendChild(chk);
+      row.appendChild(body);
+      card.appendChild(row);
+      list.appendChild(card);
+    });
+
+    sec.appendChild(list);
+    root.appendChild(sec);
+  });
+}
+
+function renderRecs() {
+  const root = document.getElementById("recsRoot");
+  root.innerHTML = "";
+  RECS.forEach(group => {
+    const head = document.createElement("div");
+    head.className = "day-header";
+    head.style.marginTop = "6px";
+    head.innerHTML = `
+      <div class="day-title">
+        <span>${group.groupTitle}</span>
+        <span class="day-badge rec">${group.badge}</span>
+      </div>
+    `;
+    root.appendChild(head);
+
+    const list = document.createElement("div");
+    list.className = "timeline";
+    list.style.marginBottom = "18px";
+
+    group.items.forEach(it => {
+      const card = document.createElement("article");
+      card.className = "item";
+
+      const top = document.createElement("div");
+      top.className = "item-top";
+      const tagEl = document.createElement("span");
+      tagEl.className = "item-time";
+      tagEl.textContent = it.tag;
+      top.appendChild(tagEl);
+
+      if (it.tags && it.tags.length) {
+        const tagsEl = document.createElement("div");
+        tagsEl.className = "item-tags";
+        it.tags.forEach(t => {
+          const sp = document.createElement("span");
+          sp.className = "tag " + (t.cls || "");
+          sp.textContent = t.text;
+          tagsEl.appendChild(sp);
+        });
+        top.appendChild(tagsEl);
+      }
+      card.appendChild(top);
+
+      const titleEl = document.createElement("h3");
+      titleEl.className = "item-title";
+      titleEl.textContent = it.title;
+      card.appendChild(titleEl);
+
+      const subEl = document.createElement("p");
+      subEl.className = "item-sub";
+      subEl.textContent = it.sub;
+      card.appendChild(subEl);
+
+      if (it.note) {
+        const noteEl = document.createElement("div");
+        noteEl.className = "item-note";
+        noteEl.textContent = it.note;
+        card.appendChild(noteEl);
+      }
+
+      card.appendChild(makePlaceActions(it.place, null, it.id));
+      list.appendChild(card);
+    });
+
+    root.appendChild(list);
+  });
+}
+
+function renderPrep() {
+  const root = document.getElementById("prepRoot");
+  root.innerHTML = "";
+  const list = document.createElement("div");
+  list.className = "timeline";
+
+  PREP.forEach(it => {
+    const card = document.createElement("article");
+    const checked = isChecked(it.id);
+    card.className = "item" + (checked ? " checked" : "");
+
+    const row = document.createElement("div");
+    row.className = "item-row";
+
+    const chk = document.createElement("button");
+    chk.className = "check-btn";
+    chk.textContent = checked ? "✓" : "";
+    chk.addEventListener("click", () => {
+      const next = !isChecked(it.id);
+      localStorage.setItem("spain_check_" + it.id, next ? "1" : "0");
+      card.classList.toggle("checked", next);
+      chk.textContent = next ? "✓" : "";
+    });
+
+    const body = document.createElement("div");
+    body.className = "item-body";
+
+    const top = document.createElement("div");
+    top.className = "item-top";
+    top.innerHTML = `<span class="item-time">${it.time}</span>`;
+    const tagsEl = document.createElement("div");
+    tagsEl.className = "item-tags";
+    it.tags.forEach(t => {
+      const sp = document.createElement("span");
+      sp.className = "tag " + (t.cls || "");
+      sp.textContent = t.text;
+      tagsEl.appendChild(sp);
+    });
+    top.appendChild(tagsEl);
+    body.appendChild(top);
+
+    const titleEl = document.createElement("h3");
+    titleEl.className = "item-title";
+    titleEl.textContent = it.title;
+    body.appendChild(titleEl);
+
+    const subEl = document.createElement("p");
+    subEl.className = "item-sub";
+    subEl.textContent = it.sub;
+    body.appendChild(subEl);
+
+    if (it.link1 || it.link2) {
+      const acts = document.createElement("div");
+      acts.className = "item-actions";
+      [it.link1, it.link2].forEach(lk => {
+        if (!lk) return;
+        const a = document.createElement("a");
+        a.className = "act-btn gmap-btn";
+        a.href = lk.url;
+        a.target = "_blank";
+        a.textContent = lk.label;
+        acts.appendChild(a);
+      });
+      body.appendChild(acts);
+    }
+
+    row.appendChild(chk);
+    row.appendChild(body);
+    card.appendChild(row);
+    list.appendChild(card);
+  });
+
+  root.appendChild(list);
+}
+
+document.getElementById("modeBar").addEventListener("click", (e) => {
+  const btn = e.target.closest(".mode-btn");
+  if (!btn) return;
+  const mode = btn.dataset.mode;
+  document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b === btn));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + mode));
+});
+
+document.getElementById("cityTabs").addEventListener("click", (e) => {
+  const btn = e.target.closest(".city-chip");
+  if (!btn) return;
+  activeCity = btn.dataset.city;
+  document.querySelectorAll(".city-chip").forEach(c => c.classList.toggle("active", c === btn));
+  renderPlacePills();
+  const first = Object.entries(PLACES).find(([, p]) => activeCity === "all" || p.city === activeCity);
+  if (first && (activeCity !== "all" && PLACES[activePlaceKey].city !== activeCity)) {
+    selectPlace(first[0]);
+  }
+});
+
+document.getElementById("dayStrip").addEventListener("click", (e) => {
+  const btn = e.target.closest(".day-btn");
+  if (!btn) return;
+  activeDay = btn.dataset.day;
+  document.querySelectorAll(".day-btn").forEach(b => b.classList.toggle("active", b === btn));
+  document.querySelectorAll(".day-section").forEach(sec => {
+    sec.classList.toggle("hidden", activeDay !== "all" && sec.dataset.dayId !== activeDay);
+  });
+});
+
+renderPlacePills();
+renderSvgMap();
+renderTimeline();
+renderRecs();
+renderPrep();
+updateStats();
+</script>
+</body>
+</html>
